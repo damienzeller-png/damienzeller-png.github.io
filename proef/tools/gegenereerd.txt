@@ -233,6 +233,7 @@ blijvend-in-strijd-voor-brede-machiel-vrijenhoeklaan-petitie-geopend/index.html
 bodycam-voor-politie-en-hulpverleners/index.html
 boek-richard-de-mos-gratis-te-downloaden-en-eis-tot-rectificatie-kieskompas-eigenaar/index.html
 boek-richard-de-mos-mijn-verhaal-in-voorverkoop/index.html
+boen-die-tegels-bij-het-schelpenhof/index.html
 bomen-gaan-prima-samen-met-duinen-en-gras/index.html
 bomenmotie-groep-de-mos-aangenomen/index.html
 bomvolle-zaal-tegen-uitbreiding-betaald-parkeren-omgeving-haagse-markt/index.html
@@ -474,6 +475,7 @@ draai-betaald-parkeren-pr-ypenburg-terug/index.html
 draai-verhoging-parkeertarieven-terug/index.html
 dreigende-sluiting-voedselbank-moerwijk/index.html
 druk-bezocht-spreekuur-leidschenveen-ypenburg/index.html
+duidelijkheid-over-renovatie-woningen-arnold-spoelstraat/index.html
 duidingsdebat-23-april/index.html
 duindorpers-worden-duindorp-uitgejaagd/index.html
 duiven-teisteren-ondernemers-in-de-vaillantlaan-overal-poep/index.html
@@ -3084,6 +3086,7 @@ horecavisie-niet-behandeld-in-commissie-bestuur-op-woensdag-2-december/index.htm
 horendol-van-knarsende-en-piepende-tramlijn-12/index.html
 hou-de-wijken-leefbaar-leg-kamerbewoning-aan-banden/index.html
 houd-bennies-fifties-in-den-haag/index.html
+houd-verkeer-van-zoetermeerse-nieuwbouw-uit-leidschenveen/index.html
 houding-bureautijgers-inzake-pastille-is-onuitstaanbaar/index.html
 houdverbod-in-apv-voor-dierenbeulen/index.html
 houthakker-revis/index.html
@@ -6697,6 +6700,9 @@ raadsvraag/30-november-2018-schriftelijke-vragen-kerstverlichting-op-de-hoefkade
 raadsvraag/30-november-2018-schriftelijke-vragen-maak-van-de-schoolstraat-een-schoolvoorbeeld-voor-de-binnenstad/index.html
 raadsvraag/30-november-2021-schriftelijke-vragen-gaat-ontbreken-overgangsregeling-gemeente-geld-kosten/index.html
 raadsvraag/30-november-2021-schriftelijke-vragen-verkeerssituatie-kijkduin/index.html
+raadsvraag/30-november-schriftelijke-vragen-boen-die-tegels-bij-het-schelpenhof/index.html
+raadsvraag/30-november-schriftelijke-vragen-maak-van-de-landing-van-de-prins-een-jaarlijks-evenement-voor-scheveningen-dorp-en-de-keizerstraat/index.html
+raadsvraag/30-november-schriftelijke-vragen-verkeer-van-entree-zoetermeer-niet-afwentelen-op-leidschenveen/index.html
 raadsvraag/30-oktober-2019-schriftelijke-vragen-laat-scheveningse-ondernemers-niet-zakken/index.html
 raadsvraag/30-oktober-schriftelijke-vragen-extra-tramhalte-en-zebrapaden-in-wateringse-veld/index.html
 raadsvraag/30-oktober-schriftelijke-vragen-overlast-loosduinse-hoofdplein/index.html
@@ -7136,6 +7142,7 @@ raadsvraag/9-september-schriftelijke-vragen-pollers-paviljoensgracht-als-pilot-n
 raadsvraag/9-september-schriftelijke-vragen-wonen-boven-winkels/index.html
 raadsvraag/opheldering-over-eekhoorntjesbruggen/index.html
 raadsvraag/overtredingen-die-zijn-geconstateerd-bij-kinderopvangbedrijf-zamzam-van-wethouder-nur-icar/index.html
+raadsvraag/renovatie-en-verduurzamingsplannen-woningen-arnold-spoelstraat/index.html
 raadsvraag/schriftelijke-vragen-05-06-2018-verloedering-parkeerplaats-leyweg/index.html
 raadsvraag/schriftelijke-vragen-10-november-versmallingen-hofzichtlaan/index.html
 raadsvraag/schriftelijke-vragen-12-april-2018-slagroompatronen/index.html
@@ -12857,6 +12864,9 @@ s/n114711/index.html
 s/n114713/index.html
 s/n114715/index.html
 s/n114721/index.html
+s/n114730/index.html
+s/n114733/index.html
+s/n114740/index.html
 s/p109318/index.html
 s/p109585/index.html
 s/p110026/index.html
@@ -14790,6 +14800,10 @@ s/r114601/index.html
 s/r114618/index.html
 s/r114675/index.html
 s/r114697/index.html
+s/r114727/index.html
+s/r114728/index.html
+s/r114734/index.html
+s/r114739/index.html
 s/s100257/index.html
 s/s100261/index.html
 s/s100400/index.html
