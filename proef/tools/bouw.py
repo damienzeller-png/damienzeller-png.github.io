@@ -74,6 +74,7 @@ VAST = [
     ("doneren/", "Doneren", "Steun Hart voor Den Haag met een gift."),
     ("zoeken/", "Zoeken", "Zoek in al het nieuws en raadswerk van Hart voor Den Haag sinds 2012."),
     ("pers/", "Pers", "Persberichten, contact en beeld voor journalisten."),
+    ("podcast/", "Podcast Den Haag Inside", "Den Haag Inside, de podcast van Hart voor Den Haag: alle afleveringen en een vraag voor de volgende."),
     ("english/", "Hart voor Den Haag in English", "The largest local party in The Hague."),
     ("privacy/", "Privacy", "Hoe Hart voor Den Haag met uw gegevens omgaat."),
     ("toegankelijkheid/", "Toegankelijkheid", "Hoe we deze site voor iedereen bruikbaar maken."),

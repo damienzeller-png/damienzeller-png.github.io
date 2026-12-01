@@ -152,6 +152,9 @@ function schoneHtml(html) {
   return wortel.innerHTML.replace(/<p>(\s|&nbsp;|<br>)*<\/p>/g, "").trim();
 }
 const heeftEmbed = h => /<(iframe|video|audio|embed|object|script)\b/i.test(h || "");
+// Vaste opbouw van een succes (websiteplan 1 dec 2026): wat speelde er, wat deden wij, wat is het resultaat.
+// Onder elke kop: de straat of buurt, de datum en het raadslid. Zo is het succes ook in Google en chatbots als bewijs leesbaar.
+const SUCCES_OPBOUW = "<h2>Dit speelde er</h2><p><br></p><h2>Dit deden wij</h2><p><br></p><h2>Dit is het resultaat</h2><p><br></p>";
 function tekstVeld(html, id) {
   const knop = (cmd, arg, label, titel) => `<button type="button" class="knopje" data-cmd="${cmd}"${arg ? ` data-arg="${arg}"` : ""} title="${titel || label}">${label}</button>`;
   return `<div class="re">
@@ -632,7 +635,7 @@ async function importEditor(r) {
 function eigenEditor(i) {
   const v = (k, d = "") => esc(i[k] ?? d);
   const soortNu = i.soort || "nieuws";
-  const html = i.html || (i.tekst ? i.tekst.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("") : "");
+  const html = i.html || (i.tekst ? i.tekst.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("") : "") || (soortNu === "succes" ? SUCCES_OPBOUW : "");
   const sd = i.stadsdelen && i.stadsdelen.length ? i.stadsdelen : i.stadsdeel ? [i.stadsdeel] : [];
   const stap = (n, kop, inhoud, extra = "") => `<section class="ed-stap"${extra}><h2><span class="ed-nr" aria-hidden="true">${n}</span>${kop}</h2>${inhoud}</section>`;
   app.innerHTML = kader(`<p class="kruimel"><button class="link-knop" type="button" id="terug-lijst">Berichten</button> / ${i.id ? "Bewerken" : "Nieuw"}</p>
@@ -701,6 +704,8 @@ function eigenEditor(i) {
     $("b", dk).textContent = $("#titel").value.trim() || "Titel van het bericht";
     $(".dk-tekst span", dk).textContent = $("#samenvatting").value.trim() || "De korte samenvatting komt hier.";
   };
+  // kiest de redacteur Succes en is de tekst nog leeg, dan staat de vaste opbouw er meteen in
+  $("#soort").addEventListener("change", () => { const t = $("#tekst"); if ($("#soort").value === "succes" && t && !t.textContent.trim()) { t.innerHTML = SUCCES_OPBOUW; gewijzigd = true; } });
   $("#soort").addEventListener("change", toonVelden); form.addEventListener("change", toonVelden); toonVelden();
   form.addEventListener("input", werkZijBij); form.addEventListener("change", werkZijBij); new MutationObserver(werkZijBij).observe($("#voorbeeld"), { childList: true }); werkZijBij(); setTimeout(werkZijBij, 400);
   form.addEventListener("input", () => { gewijzigd = true; concept.bewaar(); });

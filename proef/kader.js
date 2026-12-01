@@ -23,6 +23,8 @@ HVDH.TURNSTILE = "";
     ["X", "https://x.com/Hartv00rDenHaag", '<path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/>'],
     ["WhatsApp", WA, WA_SVG.replace(/^<svg[^>]*>|<\/svg>$/g, "")],
   ];
+  const SD = ["Centrum", "Escamp", "Haagse Hout", "Laak", "Leidschenveen-Ypenburg", "Loosduinen", "Scheveningen", "Segbroek"];
+  const KORT = { "Podcast Den Haag Inside op Spotify": "Spotify", WhatsApp: "WhatsApp-kanaal" };
   const TALEN = [["en", "English"], ["tr", "Türkçe"], ["ar", "العربية"], ["pl", "Polski"], ["bg", "Български"], ["es", "Español"], ["uk", "Українська"]];
   const a = (pad, tekst, extra = "") => `<a href="${B}${pad}"${extra}>${tekst}</a>`;
 
@@ -32,21 +34,12 @@ HVDH.TURNSTILE = "";
     <a class="merk" href="${B}" aria-label="Hart voor Den Haag, naar de voorpagina"><img class="logo-licht" src="${B}beeld/logo.svg" alt="Hart voor Den Haag" width="155" height="36"></a>
     <nav class="menu" aria-label="Hoofdmenu">
       <ul>
-        <li>${a("nieuws/", "Nieuws", ' data-sectie="nieuws"')}</li>
-        <li>${a("stadsdelen/", "Uw stadsdeel", ' data-sectie="stadsdelen"')}</li>
-        <li class="uitklap"><button type="button" aria-expanded="false" aria-controls="m-raad" data-sectie="raadswerk successen petities onderwerpen">Raadswerk</button>
-          <div class="uitklap-paneel" id="m-raad"><div>
-            ${a("raadswerk/", "<b>Moties en vragen</b>")}${a("successen/", "<b>Successen</b>")}${a("petities/", "<b>Petities</b>")}${a("onderwerpen/", "<b>Dossiers</b>")}
-          </div></div></li>
-        <li class="uitklap"><button type="button" aria-expanded="false" aria-controls="m-wie" data-sectie="standpunten fractie wethouders bestuur pers english">Wie we zijn</button>
-          <div class="uitklap-paneel" id="m-wie"><div>
-            ${a("standpunten/", "<b>Standpunten</b>")}${a("fractie/", "<b>Onze mensen</b>")}${a("wethouders/", "<b>Wethouders</b>")}${a("pers/", "<b>Pers</b>")}
-          </div></div></li>
-        <li class="uitklap"><button type="button" aria-expanded="false" aria-controls="m-mee" data-sectie="lid doneren doe-mee vacatures agenda">Doe mee</button>
-          <div class="uitklap-paneel" id="m-mee"><div>
-            ${a("lid/", "<b>Word lid</b>")}${a("doe-mee/", "<b>Help mee in uw buurt</b>")}${a("doneren/", "<b>Doneren</b>")}
-          </div></div></li>
-        <li>${a("contact/", "Contact", ' data-sectie="contact"')}</li>
+        <li>${a("nieuws/", "Nieuws", ' data-sectie="nieuws raadswerk petities onderwerpen"')}</li>
+        <li>${a("successen/", "Successen", ' data-sectie="successen"')}</li>
+        <li>${a("standpunten/", "Standpunten", ' data-sectie="standpunten"')}</li>
+        <li>${a("stadsdelen/", "Stadsdelen", ' data-sectie="stadsdelen"')}</li>
+        <li>${a("fractie/", "Onze mensen", ' data-sectie="fractie wethouders bestuur"')}</li>
+        <li>${a("doe-mee/", "Doe mee", ' data-sectie="doe-mee doneren vacatures agenda"')}</li>
       </ul>
     </nav>
     <div class="balk-rechts">
@@ -72,13 +65,10 @@ HVDH.TURNSTILE = "";
 <div class="lade" id="lade" hidden>
   <nav class="lade-paneel" aria-label="Menu" role="dialog" aria-modal="true">
     <div class="lade-kop"><img class="logo-licht" src="${B}beeld/logo.svg" alt="" height="30"><button class="ikoon-knop" type="button" id="lade-dicht" aria-label="Menu sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    ${a("nieuws/", "Nieuws", ' class="hoofd"')}${a("stadsdelen/", "Uw stadsdeel", ' class="hoofd"')}${a("agenda/", "Agenda en spreekuren", ' class="hoofd"')}${a("contact/melding/", "Meld een probleem", ' class="hoofd"')}${a("contact/", "Contact", ' class="hoofd"')}
-    <p class="lade-groep">Raadswerk</p>
-    <div class="lade-links">${a("raadswerk/", "Moties en vragen")}${a("successen/", "Successen")}${a("petities/", "Petities")}${a("onderwerpen/", "Dossiers")}</div>
-    <p class="lade-groep">Wie we zijn</p>
-    <div class="lade-links">${a("standpunten/", "Standpunten")}${a("fractie/", "Onze mensen")}${a("wethouders/", "Wethouders")}${a("pers/", "Pers")}</div>
-    <p class="lade-groep">Doe mee</p>
-    <div class="lade-links">${a("doe-mee/", "Help mee in uw buurt")}${a("doneren/", "Doneren")}</div>
+    ${a("contact/melding/", "Meld een probleem", ' class="knop groen lade-meld"')}
+    ${a("nieuws/", "Nieuws", ' class="hoofd"')}${a("successen/", "Successen", ' class="hoofd"')}${a("standpunten/", "Standpunten", ' class="hoofd"')}${a("stadsdelen/", "Stadsdelen", ' class="hoofd"')}${a("fractie/", "Onze mensen", ' class="hoofd"')}${a("doe-mee/", "Doe mee", ' class="hoofd"')}
+    <p class="lade-groep">Ook op de site</p>
+    <div class="lade-links">${a("raadswerk/", "Moties en vragen")}${a("agenda/", "Agenda en spreekuren")}${a("podcast/", "Podcast Den Haag Inside")}${a("petities/", "Petities")}${a("onderwerpen/", "Dossiers")}${a("wethouders/", "Wethouders")}${a("pers/", "Pers")}${a("contact/", "Contact")}</div>
     ${a("lid/", "Word lid", ' class="knop geel"')}
   </nav>
 </div>`;
@@ -86,29 +76,41 @@ HVDH.TURNSTILE = "";
   const groep = (naam, links) => `<details class="voet-groep" open><summary>${naam}</summary><div>${links}</div></details>`;
   const VOET = `<footer class="voet">
   <div class="wrap">
+    <div class="volg-ons" role="group" aria-labelledby="volg-kop"><h2 id="volg-kop">Volg ons</h2><div class="volg-knoppen">${SOCIAAL.map(([n, u, p]) => `<a href="${u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg><span>${KORT[n] || n}</span><span class="verborgen"> (opent in een nieuw tabblad)</span></a>`).join("")}</div></div>
     <div class="voet-boven">
       <div><img class="logo-licht" src="${B}beeld/logo.svg" alt="Hart voor Den Haag" width="172" height="40" loading="lazy"><p class="zin">De grootste lokale partij van Den Haag. Zichtbaar in de wijken, dicht bij de Hagenaar.</p></div>
       <form class="nieuwsbrief" id="nieuwsbrief" novalidate>
         <label for="nb-email">Nieuwsbrief: elke maand wat we deden</label>
-        <div class="nb-rij"><input type="email" id="nb-email" name="email" autocomplete="email" placeholder="uw@email.nl"><button class="knop geel klein" type="submit">Aanmelden</button></div>
+        <div class="nb-rij"><input type="email" id="nb-email" name="email" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="uw@email.nl"><label class="verborgen" for="nb-sd">Uw stadsdeel (niet verplicht)</label><select id="nb-sd" name="stadsdeel"><option value="">Stadsdeel</option>${SD.map(x => `<option>${x}</option>`).join("")}</select><button class="knop geel klein" type="submit">Aanmelden</button></div>
         <p class="uitslag" hidden></p>
         <a class="nb-wa" href="${WA}" target="_blank" rel="noopener">${WA_SVG}Of volg ons WhatsApp-kanaal</a>
       </form>
     </div>
     <div class="voet-kolommen">
       <div class="voet-contact"><b>Hart voor Den Haag</b><span>Spui 70, 2511 BT Den Haag</span><a href="tel:+31623462139">Bel 06 234 621 39</a><a href="mailto:hartvoordenhaag@denhaag.nl">hartvoordenhaag@denhaag.nl</a></div>
-      ${groep("Wat we doen", a("raadswerk/", "Raadswerk") + a("standpunten/", "Standpunten") + a("agenda/", "Agenda en spreekuren") + a("doneren/", "Doneren"))}
-      ${groep("Wie we zijn", a("fractie/", "Onze mensen") + a("wethouders/", "Wethouders") + a("bestuur/", "Bestuur") + a("pers/", "Pers"))}
-      ${groep("Doe mee", a("lid/", "Word lid") + a("doe-mee/", "Help mee in uw buurt") + a("vacatures/", "Vacatures") + `<a href="${WEBSHOP}" target="_blank" rel="noopener">Webshop</a>`)}
+      ${groep("Wat we doen", a("raadswerk/", "Moties en vragen") + a("petities/", "Petities") + a("onderwerpen/", "Dossiers") + a("agenda/", "Agenda en spreekuren") + a("podcast/", "Podcast Den Haag Inside"))}
+      ${groep("Wie we zijn", a("fractie/", "Onze mensen") + a("wethouders/", "Wethouders") + a("bestuur/", "Bestuur") + a("pers/", "Pers") + a("contact/", "Contact"))}
+      ${groep("Doe mee", a("lid/", "Word lid") + a("doe-mee/", "Help mee in uw buurt") + a("doneren/", "Doneren") + a("vacatures/", "Vacatures") + `<a href="${WEBSHOP}" target="_blank" rel="noopener">Webshop</a>`)}
     </div>
     <div class="voet-rij">
-      <div class="sociaal" role="group" aria-label="Volg Hart voor Den Haag">${SOCIAAL.filter(([n]) => !/WhatsApp|Spotify/.test(n)).map(([n, u, p]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></a>`).join("")}</div>
+      
       <form class="vertaal" id="vertaal"><label for="taal">Lees deze site in</label><select id="taal"><option value="">Nederlands</option>${TALEN.map(([c, n]) => `<option value="${c}" lang="${c}">${n}</option>`).join("")}</select><button class="knop lijn klein" type="submit">Vertaal<span class="verborgen"> (opent Google Vertalen in een nieuw tabblad)</span></button></form>
     </div>
     <p class="voet-onder">${a("privacy/", "Privacy")}${a("toegankelijkheid/", "Toegankelijkheid")}${a("english/", "English", ' lang="en"')}<a href="${B}beheer.html">Inloggen redactie</a><span>Proefontwerp, niet de officiële site</span></p>
   </div>
 </footer>
-<aside class="zweef weg" id="zweef" aria-label="WhatsApp-kanaal"><div class="ballon-rij" hidden><a class="ballon" href="${B}doe-mee/">Doe mee en volg ons!</a><button class="sluit" type="button" aria-label="Melding sluiten">×</button></div><a class="rond" href="${WA}" target="_blank" rel="noopener" aria-label="Volg ons WhatsApp-kanaal">${WA_SVG}</a></aside>
+<aside class="zweef weg" id="zweef" aria-label="Doe mee en volg ons">
+  <div class="zweef-paneel" id="zweef-paneel" role="dialog" aria-label="Doe mee en volg ons" hidden>
+    <div class="zp-kop"><p>Doe mee en volg ons</p><button class="zp-dicht" type="button" aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="zp-groep">Doe mee</p>
+    <div class="zp-links">${a("lid/", "Word lid")}${a("doe-mee/", "Doe mee in uw buurt")}<a href="#nieuwsbrief" class="zp-nb">Nieuwsbrief</a></div>
+    <p class="zp-groep">Volg ons</p>
+    <a class="zp-wa" href="${WA}" target="_blank" rel="noopener">${WA_SVG}WhatsApp-kanaal</a>
+    <div class="zp-ikonen">${SOCIAAL.filter(([n]) => n !== "WhatsApp").map(([n, u, p]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></a>`).join("")}</div>
+  </div>
+  <div class="ballon-rij" hidden><span class="ballon" aria-hidden="true">Doe mee en volg ons!</span></div>
+  <button class="rond" type="button" aria-expanded="false" aria-controls="zweef-paneel" aria-label="Doe mee en volg ons">${WA_SVG}</button>
+</aside>
 <nav class="onderbalk" aria-label="Snel naar">
   <a href="${B}nieuws/" data-sectie="nieuws"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Nieuws</a>
   <a href="${B}stadsdelen/" data-sectie="stadsdelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Uw stadsdeel</a>

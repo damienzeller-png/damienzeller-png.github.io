@@ -1,0 +1,43 @@
+{
+ "_uitleg": "Stadsdeelvoorzitter per stadsdeel. Vul naam in (en als u wilt een link naar de pagina en een e-mailadres). Een lege naam toont niets op de site.",
+ "Centrum": {
+  "naam": "",
+  "link": "",
+  "email": ""
+ },
+ "Escamp": {
+  "naam": "",
+  "link": "",
+  "email": ""
+ },
+ "Haagse Hout": {
+  "naam": "",
+  "link": "",
+  "email": ""
+ },
+ "Laak": {
+  "naam": "",
+  "link": "",
+  "email": ""
+ },
+ "Leidschenveen-Ypenburg": {
+  "naam": "",
+  "link": "",
+  "email": ""
+ },
+ "Loosduinen": {
+  "naam": "",
+  "link": "",
+  "email": ""
+ },
+ "Scheveningen": {
+  "naam": "",
+  "link": "",
+  "email": ""
+ },
+ "Segbroek": {
+  "naam": "",
+  "link": "",
+  "email": ""
+ }
+}

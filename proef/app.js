@@ -392,10 +392,9 @@ function toon(el, tekst, isFout) {
 const pagina = {};
 
 pagina.home = async () => {
-  const [kaart, nieuws, succes, vragen, moties, amend, ag, petities, bewijs, tel] = await Promise.all([laad("kaart"), soort("nieuws"), soort("succes"), soort("raadsvraag"), soort("motie"), soort("amendement"), agenda(), soort("petitie"), laad("bewijs"), snelTellers()]);
-  const ditJaar = succes.filter(s => s.datum.startsWith(String(new Date().getFullYear()))).length;
-  const sindsKort = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
-  const recent = succes.filter(s => s.datum.startsWith(String(new Date().getFullYear())) && s.datum >= sindsKort).length;
+  const [kaart, nieuws, succes, vragen, moties, amend, ag, petities, bewijs, tel, archief, eigenWerk] = await Promise.all([laad("kaart"), soort("nieuws"), soort("succes"), soort("raadsvraag"), soort("motie"), soort("amendement"), agenda(), soort("petitie"), laad("bewijs"), snelTellers(), laad("archief"), eigen()]);
+  // de tellers: alles wat op de site staat, uit het archief plus wat de redactie hier zelf plaatste. Niemand werkt ze met de hand bij.
+  const totaal = s => ((archief && archief.soorten && archief.soorten[s] && archief.soorten[s].totaal) || 0) + eigenWerk.filter(i => i.soort === s).length;
   const open = petities.filter(isOpen);
   const opDatum = (a, b) => b.datum.localeCompare(a.datum);
   const grens = new Date(Date.now() - 42 * 864e5).toISOString().slice(0, 10);
@@ -418,22 +417,24 @@ pagina.home = async () => {
     </div>
   </section>
 
-  ${ag.length ? `<section class="binnenkort" aria-labelledby="h-binnenkort"><div class="wrap">
-    <div class="sectie-kop"><h2 id="h-binnenkort">Binnenkort</h2><a class="meer" href="${U("agenda/")}">Hele agenda ${PIJL}</a></div>
-    <div class="ag-rij">${ag.slice(0, smal() ? 2 : 3).map((a, k) => agKolom(a, k === 0)).join("")}</div>
-  </div></section>` : ""}
+  <section class="band succes-blok" aria-labelledby="h-succes"><div class="wrap">
+    <div class="sectie-kop"><h2 id="h-succes">Dit kregen we voor elkaar</h2><p class="inleiding">U meldt het, wij pakken het op, en u ziet hier wat het opleverde. Alles telt mee wat we op deze site publiceren.</p></div>
+    <ul class="tellers">${[["succes", "successen", "successen/"], ["raadsvraag", "keer schriftelijke vragen", "raadswerk/vragen/"], ["motie", "moties", "raadswerk/"]].map(([k, wat, pad]) => { const n = totaal(k); return `<li><a href="${U(pad)}" aria-label="${fmt.format(n)} ${wat}"><b class="teller-getal" aria-hidden="true" data-teller="${n}">${fmt.format(n)}</b><span aria-hidden="true">${wat}</span></a></li>`; }).join("")}</ul>
+    <ul class="drie fotokaarten">${succes.slice(0, smal() ? 2 : 3).map(x => `<li>${x.beeld ? `<span class="fotokader"><img src="${esc(lijstBeeld(x))}" alt="" loading="lazy" decoding="async" width="600" height="400"></span>` : ""}<h3>${stukLink(x, esc(x.titel))}</h3>${bijschrift(x)}<span class="lees-meer" aria-hidden="true">Lees meer ${PIJL}</span></li>`).join("")}</ul>
+    <p style="margin-top:22px"><a class="meer" href="${U("successen/")}">Alle successen ${PIJL}</a></p>
+  </div></section>
 
   <section aria-labelledby="h-weken"><div class="wrap">
-    <div class="sectie-kop"><h2 id="h-weken">De afgelopen weken</h2><a class="meer" href="${U("nieuws/")}">Al het nieuws ${PIJL}</a></div>
+    <div class="sectie-kop"><h2 id="h-weken">Laatste nieuws</h2><a class="meer" href="${U("nieuws/")}">Al het nieuws ${PIJL}</a></div>
     <div class="krant">
       <div>
-        ${lead ? `<article class="lead">${lead.beeld ? `<span class="poster-lijst"><img class="lead-beeld" src="${esc(lijstBeeld(lead))}" alt="${esc(lead.alt || "")}" decoding="async" fetchpriority="high"></span>` : ""}
+        ${lead ? `<article class="lead">${lead.beeld ? `<img class="lead-beeld" src="${esc(lijstBeeld(lead))}" alt="${esc(lead.alt || "")}" decoding="async" fetchpriority="high">` : ""}
           <h3>${stukLink(lead, esc(lead.titel))}</h3>${bijschrift(lead)}${lead.samenvatting ? `<p class="sam">${esc(lead.samenvatting)}</p>` : ""}<span class="lees-meer" aria-hidden="true">Lees meer ${PIJL}</span></article>` : ""}
         <ul class="kolom-lijst">${rest.map(n => `<li><div><h3>${stukLink(n, esc(n.titel))}</h3>${bijschrift(n)}<span class="lees-meer" aria-hidden="true">Lees meer ${PIJL}</span></div>${n.beeld ? `<img class="k-beeld" src="${esc(lijstBeeld(n))}" alt="" loading="lazy" decoding="async">` : "<span></span>"}</li>`).join("")}</ul>
       </div>
       <div class="krant-zij">
         <h3 class="kolomkop" id="h-raad">Uit de raad</h3>
-        <ul class="raad-lijst" aria-labelledby="h-raad">${raad.map(i => { const w = wieVan(i); const plek = i.stadsdelen && i.stadsdelen[0];
+        <ul class="raad-lijst" aria-labelledby="h-raad">${raad.map(i => { const w = wieVan(i);
           return `<li>${wieBeeld(w)}
           <div><h4>${stukLink(i, esc(i.titel))}</h4>${bijschrift(i, { soort: true, ris: false })}</div></li>`; }).join("")}</ul>
         <p><a class="meer" href="${U("raadswerk/")}">Al het raadswerk ${PIJL}</a></p>
@@ -442,27 +443,37 @@ pagina.home = async () => {
     </div>
   </div></section>
 
-  <section class="band" aria-labelledby="h-stadsdeel"><div class="wrap">
-    <div class="sectie-kop"><h2 id="h-stadsdeel">Uw stadsdeel, uw raadsleden</h2><p class="inleiding">Vul uw postcode in of kies uw stadsdeel. U ziet wie er bij u spreekuur houdt en wat er bij u in de buurt speelt.</p></div>
-    ${kaartBlok(kaart)}
-  </div></section>
-
-  <section class="donker" aria-labelledby="h-succes"><div class="wrap">
-    <div class="succes-kop"><span class="groot-getal" data-tel="${ditJaar}"${recent ? ` data-van="${Math.max(0, ditJaar - recent)}"` : ""} aria-label="${ditJaar} successen"><span class="getal">${ditJaar}</span></span><div><h2 id="h-succes">successen in ${new Date().getFullYear()}</h2><p>Van een besluit van de raad tot een opgeknapte speeltuin: dit leverde ombudspolitiek dit jaar op.</p></div></div>
-    <ul class="drie">${succes.slice(0, smal() ? 2 : 3).map(x => `<li>${x.beeld ? `<span class="poster-lijst"><img src="${esc(lijstBeeld(x))}" alt="" loading="lazy" decoding="async"></span>` : ""}<h3>${stukLink(x, esc(x.titel))}</h3>${bijschrift(x)}</li>`).join("")}</ul>
-    <p style="margin-top:22px"><a class="meer" href="${U("successen/")}">Alle successen ${PIJL}</a></p>
-  </div></section>
-
-  <section aria-labelledby="h-beloofd" class="beloofd-home"><div class="wrap">
-    <div class="sectie-kop"><h2 id="h-beloofd">Beloofd en gedaan</h2><a class="meer" href="${U("standpunten/")}">Alle standpunten ${PIJL}</a><p class="inleiding">Wat in ons programma staat, en wat we er het afgelopen jaar in de raad voor deden.</p></div>
+  <section aria-labelledby="h-beloofd" class="band beloofd-home"><div class="wrap">
+    <div class="sectie-kop"><h2 id="h-beloofd">Waar we voor staan</h2><a class="meer" href="${U("standpunten/")}">Alle standpunten ${PIJL}</a><p class="inleiding">Wat in ons programma staat, en wat we er het afgelopen jaar in de raad voor deden.</p></div>
     ${bewijsTegels(bewijs, PUNTEN.slice(0, 4))}
   </div></section>
 
-  <section class="band podcast" aria-labelledby="h-podcast"><div class="wrap podcast-blok">
-    <a class="podcast-hoes" href="https://open.spotify.com/show/0GI8mwNvxU1g3YUPhiJCeV" target="_blank" rel="noopener"><img src="${U("beeld/den-haag-inside.webp")}" alt="Hoes van de podcast Den Haag Inside" width="640" height="640" loading="lazy" decoding="async"></a>
-    <div><p class="bovenregel">Podcast</p><h2 id="h-podcast">Den Haag Inside</h2>
-      <p class="inleiding">Elke twee weken gaat Richard de Mos achter de schermen van Den Haag, met openhartige gesprekken en scherpe vragen aan bekende Hagenaars, raadsleden en politici.</p>
-      <p class="knoppen"><a class="knop groen" href="https://open.spotify.com/show/0GI8mwNvxU1g3YUPhiJCeV" target="_blank" rel="noopener">Luister op Spotify</a><a class="knop lijn" href="https://www.youtube.com/@hartvoordenhaag" target="_blank" rel="noopener">Kijk op YouTube</a></p></div>
+  <section aria-labelledby="h-stadsdeel"><div class="wrap">
+    <div class="sectie-kop"><h2 id="h-stadsdeel">Acht stadsdelen, altijd iemand dichtbij</h2><p class="inleiding">Vul uw postcode in of kies uw stadsdeel. U ziet wie er bij u spreekuur houdt en wat er bij u in de buurt speelt.</p></div>
+    ${kaartBlok(kaart)}
+  </div></section>
+
+  <section class="band agenda-podcast" aria-label="Agenda en podcast"><div class="wrap ap-raster">
+    <div class="ap-agenda"><div class="sectie-kop"><h2 id="h-binnenkort">Kom langs</h2><a class="meer" href="${U("agenda/")}">Alle afspraken ${PIJL}</a></div>
+      ${ag.length ? `<div class="ag-lijst">${ag.slice(0, 3).map(a => agKolom(a, false)).join("")}</div>` : `<p class="leeg">Er staan nu geen openbare afspraken in de agenda. <a href="${U("contact/?onderwerp=spreekuur")}">Vraag een spreekuur aan</a>.</p>`}</div>
+    <div class="ap-podcast podcast"><a class="podcast-hoes" href="${U("podcast/")}"><img src="${U("beeld/den-haag-inside.webp")}" alt="Hoes van de podcast Den Haag Inside" width="640" height="640" loading="lazy" decoding="async"></a>
+      <div><h2 id="h-podcast">Podcast Den Haag Inside</h2>
+      <p class="inleiding">Elke twee weken gaat Richard de Mos achter de schermen van Den Haag, met openhartige gesprekken met bekende Hagenaars, raadsleden en politici.</p>
+      <p class="knoppen"><a class="knop groen" href="${U("podcast/")}">Alle afleveringen</a><a class="meer" href="${U("contact/?onderwerp=contact&podcast=1")}">Stel uw vraag voor de volgende aflevering ${PIJL}</a></p></div></div>
+  </div></section>
+
+  <section class="doe-mee-blok" aria-labelledby="h-doemee"><div class="wrap">
+    <div class="sectie-kop"><h2 id="h-doemee">Heb jij ook een hart voor Den Haag?</h2></div>
+    <ul class="routes">
+      <li><h3><a href="${U("lid/")}">Word lid</a></h3><p>Vanaf € 12,50 per jaar. Praat mee over de koers, het bestuur en de kandidaten.</p></li>
+      <li><h3><a href="${U("doe-mee/")}">Doe mee in je buurt</a></h3><p>Een uur per maand helpt al: op straat, vanuit huis of met een poster.</p></li>
+      <li><h3><a href="${U("doneren/")}">Steun ons</a></h3><p>Elke gift gaat naar het werk in de wijken.</p></li>
+    </ul>
+    <form class="nieuwsbrief nb-home" id="nieuwsbrief-home" novalidate>
+      <label for="nbh-email">Nieuwsbrief: elke maand wat we deden</label>
+      <div class="nb-rij"><input type="email" id="nbh-email" name="email" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="uw@email.nl"><label class="verborgen" for="nbh-sd">Uw stadsdeel (niet verplicht)</label><select id="nbh-sd" name="stadsdeel">${stadsdeelOpties("").replace(/<option value="">[^<]*<\/option>/, '<option value="">Stadsdeel</option>')}</select><button class="knop geel" type="submit">Aanmelden</button></div>
+      <p class="uitslag" hidden></p>
+    </form>
   </div></section>`;
 };
 pagina.home.na = async () => {
@@ -478,6 +489,8 @@ pagina.home.na = async () => {
   k.addEventListener("click", () => { if (v.paused) { gepauzeerd = false; speel(); } else { gepauzeerd = true; v.pause(); zet(false); } });
   // Uit beeld gescrold: de film staat stil, dat scheelt batterij en data.
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (!v.isConnected || gepauzeerd) return; if (e.isIntersecting) speel(); else v.pause(); }, { threshold: .05 }).observe(held);
+  const nbh = $("#nieuwsbrief-home");
+  if (nbh) koppelFormulier(nbh, { soort: "nieuwsbrief", eisen: () => ({ email: v => EMAIL.test(v) ? "" : "Vul een geldig e-mailadres in." }), bedankt: () => "Dank u wel! U bent aangemeld voor de nieuwsbrief." });
   $("#verder").addEventListener("click", () => { const n = held.nextElementSibling; if (!n) return; n.scrollIntoView({ behavior: stil() ? "auto" : "smooth", block: "start" }); });
   activeerKaart(await laad("kaart"), opslag.lees("stadsdeel"));
 };
@@ -658,22 +671,53 @@ async function activeerKaart(kaart, start) {
 pagina.stadsdelen = async ([naam]) => {
   const sd = sdVanSlug(naam);
   return paginaKop(sd ? `Hart voor Den Haag in ${esc(sd)}` : "Uw stadsdeel", sd ? `Raadsleden, spreekuren en wat we doen in ${esc(sd)}.` : "Acht stadsdelen, elk met eigen raadsleden. Vul uw postcode in of kies uw stadsdeel.", sd ? kruimels(["stadsdelen/", "Uw stadsdeel"], ["", sd]) : "", "", sd) +
-    `<section><div class="wrap"><h2 class="verborgen">Kies uw stadsdeel</h2>${kaartBlok(await laad("kaart"))}</div></section>`;
+    `<section><div class="wrap"><h2 class="verborgen">Kies uw stadsdeel</h2>${kaartBlok(await laad("kaart"))}</div></section>` + (sd ? await stadsdeelDelen(sd) : "");
 };
+// De eigen pagina van een stadsdeel, onder de kaart: wie er voor u is, wat er speelt (met de stand), nieuws en successen,
+// de agenda en meedoen. Alles komt vanzelf uit de berichten met dit stadsdeel; niemand hoeft de pagina bij te houden.
+// Stadsdeelvoorzitters staan in data/stadsdeelvoorzitters.json (met de hand, zoals kaart.json); een leeg vak toont niets.
+async function stadsdeelDelen(sd) {
+  const [nieuws, succes, vragen, moties, amend, ag, vz] = await Promise.all([soort("nieuws"), soort("succes"), soort("raadsvraag"), soort("motie"), soort("amendement"), agenda(), ophalen("stadsdeelvoorzitters", U("data/stadsdeelvoorzitters.json"), {})]);
+  const hier = i => (i.stadsdelen || []).includes(sd);
+  const raad = [...vragen, ...moties, ...amend].filter(hier).sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 5);
+  const berichten = [...succes.filter(hier).slice(0, 3), ...nieuws.filter(hier).slice(0, 5)].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 6);
+  const afspraken = ag.filter(a => a.stadsdeel === sd).slice(0, 4);
+  const voorzitter = vz && vz[sd];
+  const stand = i => i.status ? esc(i.status) : i.soort === "raadsvraag" ? "Vragen gesteld" : "Ingediend";
+  const sdq = encodeURIComponent(sd);
+  return `
+  ${voorzitter && voorzitter.naam ? `<section class="band"><div class="wrap"><p class="sd-voorzitter"><b>Stadsdeelvoorzitter in ${esc(sd)}:</b> ${voorzitter.link ? `<a href="${esc(voorzitter.link)}">${esc(voorzitter.naam)}</a>` : esc(voorzitter.naam)}${voorzitter.email ? ` · <a href="mailto:${esc(voorzitter.email)}">${esc(voorzitter.email)}</a>` : ""}</p></div></section>` : ""}
+  <section aria-labelledby="h-speelt"><div class="wrap">
+    <div class="sectie-kop"><h2 id="h-speelt">Wat er speelt in ${esc(sd)}</h2><a class="meer" href="${U("raadswerk/?stadsdeel=" + sdq)}">Al het raadswerk uit ${esc(sd)} ${PIJL}</a></div>
+    ${raad.length ? `<ul class="speelt">${raad.map(i => `<li><div><h3>${stukLink(i, esc(i.titel))}</h3>${bijschrift(i, { soort: true, ris: false })}</div><span class="stand">${stand(i)}</span></li>`).join("")}</ul>` : `<p class="leeg">Nog geen moties of vragen over ${esc(sd)}.</p>`}
+  </div></section>
+  <section class="band" aria-labelledby="h-sd-nieuws"><div class="wrap">
+    <div class="sectie-kop"><h2 id="h-sd-nieuws">Nieuws en successen uit ${esc(sd)}</h2><a class="meer" href="${U("nieuws/?stadsdeel=" + sdq)}">Al het nieuws uit ${esc(sd)} ${PIJL}</a></div>
+    ${berichten.length ? `<ol class="log">${berichten.map((n, i) => logItem(n, i === 0)).join("")}</ol>` : `<p class="leeg">Nog geen berichten uit ${esc(sd)}.</p>`}
+  </div></section>
+  <section aria-labelledby="h-sd-agenda"><div class="wrap sd-onder">
+    <div><div class="sectie-kop"><h2 id="h-sd-agenda">Agenda in ${esc(sd)}</h2><a class="meer" href="${U("agenda/?stadsdeel=" + sdq)}">Alle afspraken ${PIJL}</a></div>
+      ${afspraken.length ? `<div class="ag-lijst">${afspraken.map(a => agKolom(a, false)).join("")}</div>` : `<p class="leeg">Er staan nu geen afspraken in ${esc(sd)} in de agenda. <a href="${U("contact/?onderwerp=spreekuur")}">Vraag een spreekuur aan</a>.</p>`}</div>
+    <div class="sd-actie"><h2>Speelt er iets in uw straat?</h2><p>Meld het ons. Wij pakken het op en laten zien wat het oplevert.</p>
+      <p class="knoppen"><a class="knop groen" href="${U("contact/melding/?stadsdeel=" + sdq)}">Meld iets in ${esc(sd)}</a></p>
+      <p style="margin-top:14px"><a class="meer" href="${U("doe-mee/")}">Doe mee en maak je buurt of wijk beter ${PIJL}</a></p></div>
+  </div></section>`;
+}
 pagina.stadsdelen.na = async ([naam]) => activeerKaart(await laad("kaart"), sdVanSlug(naam) || opslag.lees("stadsdeel"));
 pagina.stadsdelen.titel = ([naam]) => sdVanSlug(naam) ? `Hart voor Den Haag in ${sdVanSlug(naam)}` : "Uw stadsdeel";
 
 // Eén filterpatroon voor alle lijsten: stadsdeel, onderwerp en zoeken, met het echte aantal erbij.
 // De aantallen komen uit data/tellingen.json (per soort, stadsdeel en onderwerp, gemaakt door bouw.py);
 // alleen bij een zoekwoord tellen we in de zoekindex: die laden we dan pas.
-const leesFilter = q => ({ stadsdeel: STADSDELEN.includes(q.get("stadsdeel")) ? q.get("stadsdeel") : "", onderwerp: ONDERWERPEN.includes(q.get("onderwerp")) ? q.get("onderwerp") : "", zoek: (q.get("zoek") || "").trim() });
-function filterHref(pad, f) { const p = new URLSearchParams(); for (const k of ["stadsdeel", "onderwerp", "zoek"]) if (f[k]) p.set(k, f[k]); const s = p.toString(); return U(pad + (s ? "?" + s : "")); }
-const aantalActief = f => [f.stadsdeel, f.onderwerp, f.zoek].filter(Boolean).length;
-function filterBalk(pad, f, tel = null, s = "") {
+const leesFilter = q => ({ jaar: /^(19|20)\d\d$/.test(q.get("jaar") || "") ? q.get("jaar") : "", stadsdeel: STADSDELEN.includes(q.get("stadsdeel")) ? q.get("stadsdeel") : "", onderwerp: ONDERWERPEN.includes(q.get("onderwerp")) ? q.get("onderwerp") : "", zoek: (q.get("zoek") || "").trim() });
+function filterHref(pad, f) { const p = new URLSearchParams(); for (const k of ["jaar", "stadsdeel", "onderwerp", "zoek"]) if (f[k]) p.set(k, f[k]); const s = p.toString(); return U(pad + (s ? "?" + s : "")); }
+const aantalActief = f => [f.jaar, f.stadsdeel, f.onderwerp, f.zoek].filter(Boolean).length;
+function filterBalk(pad, f, tel = null, s = "", jaren = null) {
   const n = aantalActief(f);
   const aantal = (sd, o) => { if (!tel || !tel[s]) return ""; const x = tel[s][`${sd}|${o}`] || 0; return ` (${fmt.format(x)})`; };
-  return `<details class="filter-uitklap" id="filter-uitklap"${n || !smal() ? " open" : ""}><summary>Filters${n ? ` <small>${esc([f.stadsdeel, f.onderwerp, f.zoek && `"${f.zoek}"`].filter(Boolean).join(", "))}</small>` : ""}</summary>
+  return `<details class="filter-uitklap" id="filter-uitklap"${n || !smal() ? " open" : ""}><summary>Filters${n ? ` <small>${esc([f.jaar, f.stadsdeel, f.onderwerp, f.zoek && `"${f.zoek}"`].filter(Boolean).join(", "))}</small>` : ""}</summary>
     <div class="filterrij">
+      ${jaren ? `<div class="veld"><label for="f-jaar">Jaar</label><select id="f-jaar"><option value="">Alle jaren</option>${jaren.map(([j, n]) => `<option value="${j}"${j === f.jaar ? " selected" : ""}>${j} (${fmt.format(n)})</option>`).join("")}</select></div>` : ""}
       <div class="veld"><label for="f-sd">Stadsdeel</label><select id="f-sd"><option value="">Hele stad${aantal("", f.onderwerp)}</option>${STADSDELEN.map(x => `<option value="${x}"${x === f.stadsdeel ? " selected" : ""}>${x}${aantal(x, f.onderwerp)}</option>`).join("")}</select></div>
       <div class="veld"><label for="f-o">Onderwerp</label><select id="f-o"><option value="">Alle onderwerpen${aantal(f.stadsdeel, "")}</option>${ONDERWERPEN.map(x => `<option value="${x}"${x === f.onderwerp ? " selected" : ""}>${x}${aantal(f.stadsdeel, x)}</option>`).join("")}</select></div>
       <div class="veld"><label for="f-zoek">Zoek in deze lijst</label><input type="search" id="f-zoek" value="${esc(f.zoek)}" placeholder="Bijvoorbeeld parkeren of Moerwijk"></div>
@@ -686,6 +730,7 @@ function koppelFilter(pad, f, herteken) {
   const naar = extra => gaNaar(filterHref(pad, { ...f, zoek: $("#f-zoek").value.trim(), ...extra }), null, { houd: extra.stadsdeel != null ? "f-sd" : "f-o" });
   $("#f-sd").addEventListener("change", e => naar({ stadsdeel: e.target.value }));
   $("#f-o").addEventListener("change", e => naar({ onderwerp: e.target.value }));
+  if ($("#f-jaar")) $("#f-jaar").addEventListener("change", e => naar({ jaar: e.target.value }));
   let wacht;
   $("#f-zoek").addEventListener("input", () => {
     clearTimeout(wacht);
@@ -693,11 +738,12 @@ function koppelFilter(pad, f, herteken) {
     wacht = setTimeout(() => { f.zoek = $("#f-zoek").value.trim(); history.replaceState(history.state, "", filterHref(pad, f)); herteken(); }, 250);
   });
 }
-const pastFilter = f => { const z = PLAT(f.zoek.toLowerCase()); return i => (!f.stadsdeel || (i.stadsdelen || []).includes(f.stadsdeel)) && (!f.onderwerp || (i.onderwerpen || []).includes(f.onderwerp)) && (!z || PLAT((i.titel + " " + (i.samenvatting || "") + " " + (i.indiener || "")).toLowerCase()).includes(z)); };
-const pastIndex = f => { const z = PLAT(f.zoek.toLowerCase()); return i => (!f.stadsdeel || (i.sd || []).includes(f.stadsdeel)) && (!f.onderwerp || (i.o || []).includes(f.onderwerp)) && (!z || PLAT((i.t + " " + (i.x || "") + " " + (i.i || "")).toLowerCase()).includes(z)); };
+const pastFilter = f => { const z = PLAT(f.zoek.toLowerCase()); return i => (!f.jaar || String(i.datum || "").startsWith(f.jaar)) && (!f.stadsdeel || (i.stadsdelen || []).includes(f.stadsdeel)) && (!f.onderwerp || (i.onderwerpen || []).includes(f.onderwerp)) && (!z || PLAT((i.titel + " " + (i.samenvatting || "") + " " + (i.indiener || "")).toLowerCase()).includes(z)); };
+const pastIndex = f => { const z = PLAT(f.zoek.toLowerCase()); return i => (!f.jaar || String(i.d || "").startsWith(f.jaar)) && (!f.stadsdeel || (i.sd || []).includes(f.stadsdeel)) && (!f.onderwerp || (i.o || []).includes(f.onderwerp)) && (!z || PLAT((i.t + " " + (i.x || "") + " " + (i.i || "")).toLowerCase()).includes(z)); };
 // het echte aantal in het hele archief voor dit filter (null als we het niet weten)
 async function echtTotaal(s, f) {
   const nieuw = (await eigen()).filter(i => i.soort === s && pastFilter(f)(i)).length;
+  if (f.jaar) { if (f.stadsdeel || f.onderwerp || f.zoek) return null; const a = await laad("archief"); const x = a && a.soorten && a.soorten[s]; return x && x.jaren ? (x.jaren[f.jaar] || 0) + nieuw : null; }
   if (!f.zoek) { const t = await laad("tellingen"); return t && t[s] ? (t[s][`${f.stadsdeel}|${f.onderwerp}`] || 0) + nieuw : null; }
   const idx = await laad("zoekindex"); if (!idx.length) return null;
   return idx.filter(i => i.s === s && pastIndex(f)(i)).length + nieuw;
@@ -743,11 +789,18 @@ const bijgewerkt = st => st.opgehaald ? `Overgenomen van hartvoordenhaag.nl, bij
 const voorafLijst = () => { const v = eersteKeer && !location.search && $("#app .log.vooraf"); return v ? v.innerHTML : ""; };
 // nieuws en successen
 const lijstVoet = (meerId = "meer") => `<div class="lijst-voet"><button class="knop lijn meer-laden" type="button" id="${meerId}" hidden>Meer laden</button><a class="meer naar-boven" id="naar-boven" href="#inhoud" hidden>Naar boven</a></div>`;
+// de jaren met successen, nieuwste eerst, met het aantal (uit het archief plus wat de redactie hier zelf plaatste)
+async function succesJaren() {
+  const [a, w] = await Promise.all([laad("archief"), eigen()]);
+  const t = { ...((a && a.soorten && a.soorten.succes && a.soorten.succes.jaren) || {}) };
+  w.filter(i => i.soort === "succes").forEach(i => { const j = String(i.datum || "").slice(0, 4); if (j) t[j] = (t[j] || 0) + 1; });
+  return Object.entries(t).sort((x, y) => y[0].localeCompare(x[0]));
+}
 function lijstPagina(s, titel, tekst, pad) {
   const f = async (args, q) => {
     const fl = leesFilter(q);
     return paginaKop(titel, tekst) + `<section class="${s === "succes" ? "" : "wit"}"><div class="wrap">
-      ${filterBalk(pad, fl, await laad("tellingen"), s)}
+      ${filterBalk(pad, fl, await laad("tellingen"), s, s === "succes" ? await succesJaren() : null)}
       <h2 class="verborgen">Berichten</h2><ol class="log" id="lijst">${voorafLijst() || "<li class=\"skelet-rij\" aria-hidden=\"true\"><span></span><span></span><span></span></li>".repeat(5)}</ol>
       ${lijstVoet()}
       <p class="leeg" id="bron" style="margin-top:22px"></p></div></section>`;
@@ -1102,6 +1155,12 @@ pagina.vacatures = async () => {
 // Drie keuzes in plaats van acht taken en een tijdvraag: minder vragen, meer aanmeldingen. De rest komt in het kennismakingsgesprek.
 const TAKEN = [["Op straat", "Folders bezorgen, aanbellen of helpen bij een bijeenkomst"], ["Vanuit huis", "Bellen, of berichten delen op sociale media"], ["Met een poster of tuinbord", "Bij u voor het raam of in de tuin"]];
 pagina["doe-mee"] = async () => paginaKop("Doe mee en maak uw buurt beter", "Den Haag wordt beter als u meedoet. Een uur per maand helpt al.") + `
+  <section class="band doe-mee-routes" aria-label="Zo doet u mee"><div class="wrap"><ul class="routes licht">
+    <li><h3><a href="${U("lid/")}">Word lid</a></h3><p>Vanaf € 12,50 per jaar.</p></li>
+    <li><h3><a href="#form">Doe mee in uw buurt</a></h3><p>Vul hieronder in hoe u wilt helpen.</p></li>
+    <li><h3><a href="#nieuwsbrief">Nieuwsbrief</a></h3><p>Elke maand wat we deden.</p></li>
+    <li><h3><a href="${U("doneren/")}">Doneren</a></h3><p>Steun het werk in de wijken.</p></li>
+  </ul><p style="margin-top:16px"><a class="meer" href="https://webshop.hartvoordenhaag.nl/" target="_blank" rel="noopener">Naar de webshop ${UIT}</a></p></div></section>
   <section><div class="wrap formulier-raster">
     <form class="formulier" id="form" novalidate>
       <fieldset><legend>Hoe wilt u helpen?</legend><div class="taken" id="taken">
@@ -1136,6 +1195,10 @@ pagina["doe-mee"].na = () => {
 };
 
 // contact en melden. Een melding mag een foto en de plek op de kaart meekrijgen.
+// De belofte op de meldpagina: binnen hoeveel werkdagen een melder van ons hoort. 0 = nog niet besloten, dan staat er geen termijn.
+const REACTIE_WERKDAGEN = 0;
+// Perscontact. Eigen nummer en e-mailadres invullen zodra ze bekend zijn; leeg = alleen het algemene nummer van de fractie.
+const PERS = { naam: "Tjeu Berlijn", rol: "Perscontact", tel: "", mail: "" };
 const CONTACT_KEUZES = [["melding", "Iets in mijn buurt"], ["contact", "Een vraag aan de fractie"], ["spreekuur", "Spreekuur aanvragen"], ["pers", "Pers en media"]];
 pagina.contact = async ([sub], q) => {
   const onderwerp = sub === "melding" ? "melding" : q.get("onderwerp") || "contact";
@@ -1164,12 +1227,19 @@ pagina.contact = async ([sub], q) => {
           <div class="plek-rij"><input type="text" id="c-plek" name="plek" autocomplete="street-address"><button class="knop lijn klein" type="button" id="mijn-plek">Gebruik mijn locatie</button></div>
           <input type="hidden" name="lat" id="c-lat"><input type="hidden" name="lon" id="c-lon"><p class="plek-uitslag" id="plek-uitslag" aria-live="polite"></p></div>
         <div class="veld breed" id="foto-veld"><label for="c-foto">Foto <small>(niet verplicht)</small></label><span class="foto-kies"><label class="knop lijn klein" for="c-foto">Foto kiezen</label><input type="file" id="c-foto" accept="image/*" class="verborgen-input"></span><div id="foto-voorbeeld" class="foto-voorbeeld-rij"></div></div>
-        <div class="veld breed"><label for="c-ber">Uw bericht</label><textarea id="c-ber" name="bericht" maxlength="1500">${aan ? `Voor ${esc(aan.naam)}: ` : ""}</textarea><small id="teller-tekst">0 van 1500 tekens</small></div></div>
+        <div class="veld breed"><label for="c-ber">Uw bericht</label><textarea id="c-ber" name="bericht" maxlength="1500">${aan ? `Voor ${esc(aan.naam)}: ` : q.get("podcast") ? "Vraag voor Den Haag Inside: " : ""}</textarea><small id="teller-tekst">0 van 1500 tekens</small></div></div>
       ${akkoordVeld(melding ? "melding" : "contact")}<p class="uitslag" hidden></p><button class="knop groen" type="submit">Verstuur bericht</button></form></div>
     <div><h2>Bel of mail</h2><ul class="stukken" style="margin-top:20px">
       <li><h3><a href="${TEL_LINK}">${TEL}</a></h3><p class="sam">Voor een snelle vraag</p></li>
       <li><h3><a href="mailto:${MAIL}">${MAIL}</a></h3><p class="sam">Wij lezen elk bericht</p></li>
       <li><h3>Spui 70, Den Haag</h3><p class="sam">Fractiekamer in het stadhuis</p></li></ul>
+      ${melding ? `<h2 style="margin-top:34px">Wat er daarna gebeurt</h2>
+      <ol class="stappen">
+        <li><span><b>U krijgt een kenmerk.</b> Daarmee ziet u later hoe het met uw melding staat.</span></li>
+        <li><span><b>Het ombudsteam leest uw melding</b> en zet hem door naar het raadslid van uw stadsdeel.</span></li>
+        <li><span><b>We nemen contact met u op.</b> ${REACTIE_WERKDAGEN ? `U hoort binnen ${REACTIE_WERKDAGEN} werkdagen van ons.` : "Per e-mail of telefoon, zoals u aangeeft."}</span></li>
+        <li><span><b>We pakken het op</b>, bij de gemeente of in de raad, en laten u weten wat het oplevert.</span></li>
+      </ol>` : ""}
       <p style="margin-top:18px"><a class="meer" href="${U("melding-status/")}">Hoe staat mijn melding ervoor? ${PIJL}</a></p>
       ${melding ? "" : `<p class="melding" style="margin-top:22px"><b>Gevaarlijke situatie?</b> Bel 112. Een melding voor de gemeente zelf kan via 14 070 of denhaag.nl.</p>`}
       ${gekozen === "pers" ? `<p class="melding" style="margin-top:22px">Journalist? Op de <a href="${U("pers/")}">perspagina</a> staan persberichten, logo's en foto's.</p>` : ""}</div>
@@ -1656,13 +1726,44 @@ pagina.toegankelijkheid = async () => paginaKop("Toegankelijkheid", "Deze site m
     <p>Loopt u ergens tegenaan? Laat het ons weten via <a href="${U("contact/")}">het contactformulier</a> of bel <a href="${TEL_LINK}">${TEL}</a>.</p>
   </div></div></section>`;
 
+// Podcast Den Haag Inside. De speler van Spotify laadt pas na een klik: dat scheelt laadtijd en er komt geen cookie van Spotify
+// zonder dat iemand ervoor kiest. In de speler staan alle afleveringen.
+pagina.podcast = async () => paginaKop("Podcast Den Haag Inside", "Elke twee weken gaat Richard de Mos achter de schermen van Den Haag, met openhartige gesprekken met bekende Hagenaars, raadsleden en politici.") + `
+  <section><div class="wrap podcast-pagina">
+    <img class="podcast-hoes-groot" src="${U("beeld/den-haag-inside.webp")}" alt="Logo van de podcast Den Haag Inside" width="640" height="640" decoding="async">
+    <div>
+      <h2>Alle afleveringen</h2>
+      <div class="speler" id="speler"><p>De speler komt van Spotify. Pas als u op de knop drukt, laden we hem; dan plaatst Spotify cookies.</p>
+        <p class="knoppen"><button class="knop groen" type="button" id="laad-speler">Toon de afleveringen</button><a class="knop lijn" href="https://open.spotify.com/show/${"0GI8mwNvxU1g3YUPhiJCeV"}" target="_blank" rel="noopener">Luister op Spotify</a><a class="knop lijn" href="https://www.youtube.com/@hartvoordenhaag" target="_blank" rel="noopener">Kijk op YouTube</a></p></div>
+      <h2 style="margin-top:44px">Stel uw vraag voor de volgende aflevering</h2>
+      <p class="inleiding">Waar moet Richard de Mos het eens over hebben? Wie moet er aan tafel? Stuur het ons.</p>
+      <p class="knoppen" style="margin-top:16px"><a class="knop geel" href="${U("contact/?onderwerp=contact&podcast=1")}">Stel uw vraag</a></p>
+    </div>
+  </div></section>`;
+pagina.podcast.na = () => {
+  const k = $("#laad-speler"); if (!k) return;
+  k.addEventListener("click", () => {
+    $("#speler").innerHTML = `<iframe title="Afleveringen van Den Haag Inside op Spotify" src="https://open.spotify.com/embed/show/0GI8mwNvxU1g3YUPhiJCeV?utm_source=generator" width="100%" height="460" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;border-radius:12px"></iframe>`;
+  });
+};
 pagina.pers = async () => {
-  const nieuws = (await soort("nieuws")).slice(0, 6);
+  const [alles, archief, eigenWerk, weth, kaart] = await Promise.all([soort("nieuws"), laad("archief"), eigen(), laad("wethouders"), laad("kaart")]);
+  const nieuws = alles.slice(0, 6);
+  const totaal = k => ((archief && archief.soorten && archief.soorten[k] && archief.soorten[k].totaal) || 0) + eigenWerk.filter(i => i.soort === k).length;
+  const feiten = [
+    `Hart voor Den Haag is een lokale partij en met ${FRACTIE.length} van de 45 zetels de grootste in de Haagse gemeenteraad.`,
+    `De partij levert ${weth.length} wethouders in het college van Den Haag.`,
+    `De raadsleden zijn verdeeld over alle ${Object.keys((kaart && kaart.sd) || {}).length || 8} stadsdelen; per stadsdeel weet een bewoner wie hij kan aanspreken.`,
+    `De partij werkt als ombudspartij: bewoners melden een probleem, het ombudsteam en de raadsleden pakken het op.`,
+    `Op deze site: ${fmt.format(totaal("succes"))} successen, ${fmt.format(totaal("raadsvraag"))} keer schriftelijke vragen en ${fmt.format(totaal("motie"))} moties.`,
+  ];
   return paginaKop("Pers", "Voor journalisten: persberichten, contact en beeld.") + `
+  <section class="band"><div class="wrap"><h2>Hart voor Den Haag in vijf regels</h2><ol class="feiten">${feiten.map(f => `<li>${esc(f)}</li>`).join("")}</ol></div></section>
   <section class="wit"><div class="wrap formulier-raster links">
     <div><h2>Contact voor de pers</h2>
       <p class="inleiding">Bel of mail de fractie, dan brengen we u snel in contact met het raadslid over uw onderwerp.</p>
-      <ul class="stukken" style="margin-top:12px"><li><h3><a href="${TEL_LINK}">${TEL}</a></h3><p class="sam">Fractie Hart voor Den Haag, stadhuis Spui 70</p></li><li><h3><a href="mailto:${MAIL}">${MAIL}</a></h3><p class="sam">Vermeld uw medium en deadline</p></li></ul>
+      <ul class="stukken" style="margin-top:12px"><li><h3>${esc(PERS.naam)}</h3><p class="sam">${esc(PERS.rol)}${PERS.tel ? ` · <a href="tel:${esc(PERS.tel.replace(/\s/g, ""))}">${esc(PERS.tel)}</a>` : ""}${PERS.mail ? ` · <a href="mailto:${esc(PERS.mail)}">${esc(PERS.mail)}</a>` : ""}</p></li>
+        <li><h3><a href="${TEL_LINK}">${TEL}</a></h3><p class="sam">Fractie Hart voor Den Haag, stadhuis Spui 70</p></li><li><h3><a href="mailto:${MAIL}">${MAIL}</a></h3><p class="sam">Vermeld uw medium en deadline</p></li></ul>
       <p style="margin-top:14px"><a class="meer" href="${U("fractie/")}">Wie gaat waarover ${PIJL}</a></p></div>
     <div><h2>Logo en foto's</h2>
       <ul class="documenten"><li><a href="${U("beeld/logo.svg")}" download><span>Logo Hart voor Den Haag (svg)</span>${UIT}</a></li>
@@ -1699,7 +1800,7 @@ pagina.nietgevonden.titel = () => "Niet gevonden";
 // ---------- adressen en router ----------
 // Elke pagina heeft een gewoon adres onder BASE. Filters staan in de zoekregel (?stadsdeel=Laak), zodat elk adres
 // een bestaande pagina is. Een stuk staat op hetzelfde adres als op hartvoordenhaag.nl (motie/<naam>/) of op s/<id>/.
-const TITELS = { "melding-status": "Hoe staat mijn melding ervoor?", nieuws: "Nieuws", successen: "Successen", petities: "Petities", standpunten: "Standpunten", wethouders: "Wethouders", bestuur: "Bestuur", vacatures: "Vacatures", "doe-mee": "Doe mee", lid: "Word lid", doneren: "Doneren", privacy: "Privacy", toegankelijkheid: "Toegankelijkheid", pers: "Pers" };
+const TITELS = { "melding-status": "Hoe staat mijn melding ervoor?", nieuws: "Nieuws", successen: "Successen", petities: "Petities", standpunten: "Standpunten", wethouders: "Wethouders", bestuur: "Bestuur", vacatures: "Vacatures", "doe-mee": "Doe mee", lid: "Word lid", doneren: "Doneren", privacy: "Privacy", toegankelijkheid: "Toegankelijkheid", pers: "Pers", podcast: "Podcast Den Haag Inside" };
 const SECTIE_VAN_SOORT = { nieuws: "nieuws", succes: "successen", motie: "raadswerk", amendement: "raadswerk", raadsvraag: "raadswerk", spreektekst: "raadswerk", petitie: "petities", vacature: "vacatures", agenda: "agenda" };
 // adressen uit de tijd van het hekje (#nieuws/n114543) en oude losse routes werken nog
 function oudAdres(h) {
@@ -1781,7 +1882,7 @@ async function route() {
   sluitAlles();
   // nieuws/bestaat-niet/ en dergelijke: alleen adressen die de rubriek kent, anders de pagina "bestaat niet"
   const geenArgs = a => !a.length;
-  const kentAdres = { nieuws: geenArgs, successen: geenArgs, petities: geenArgs, wethouders: geenArgs, bestuur: geenArgs, standpunten: geenArgs, vacatures: geenArgs, pers: geenArgs,
+  const kentAdres = { nieuws: geenArgs, successen: geenArgs, petities: geenArgs, wethouders: geenArgs, bestuur: geenArgs, standpunten: geenArgs, vacatures: geenArgs, pers: geenArgs, podcast: geenArgs,
     raadswerk: a => !a.length || (a.length === 1 && !!TABS[a[0]]), stadsdelen: a => !a.length || (a.length === 1 && !!sdVanSlug(a[0])),
     onderwerpen: a => !a.length || (a.length === 1 && ONDERWERPEN.some(x => slug(x) === a[0])) }[naam];
   const p = stukId || (kentAdres && !kentAdres(args)) ? null : pagina[naam];
@@ -1833,7 +1934,7 @@ async function route() {
   }
   if (nr !== routeNr) return;
   app.removeAttribute("aria-busy"); document.documentElement.classList.remove("laadt");
-  telOp(); const zw = $("#zweef"); if (zw && zw.volg) zw.volg();
+  telOp(); springLid(); const zw = $("#zweef"); if (zw && zw.volg) zw.volg();
   tekenKopLijnen();
   markeerMenu(sectie, naam === "contact" && args[0] === "melding", menuPad);
   telBezoek(location.pathname.slice(BASE.length - 1));
@@ -1917,40 +2018,57 @@ function koppelKop() {
 function openLade() { $("#lade").hidden = false; $("#menu-knop").setAttribute("aria-expanded", "true"); $("#lade-dicht").focus(); document.body.style.overflow = "hidden"; }
 function sluitLade(focus = true) { $("#lade").hidden = true; $("#menu-knop").setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; if (focus) $("#menu-knop").focus(); }
 
-// het aantal successen: het getal van vorig jaar staat er even, dan tikt het nieuwe succes erbij (niet bij "minder beweging")
+// De tellers bij "Dit kregen we voor elkaar": zodra ze in beeld komen, lopen ze in ruim een seconde op tot één onder
+// het eindcijfer. Na een korte stilte tikt de laatste stap erbij (287 naar 288). Eén keer per bezoek; bij "minder beweging"
+// staan ze meteen op het eindcijfer. In de HTML staat altijd het echte getal.
 function telOp() {
-  if (stil() || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; io.unobserve(e.target);
-    const el = e.target, doel = Number(el.dataset.tel), van = Number(el.dataset.van);
-    if (!(doel > van)) return;
-    const g = el.querySelector(".getal"); g.textContent = fmt.format(van);
-    setTimeout(() => {
-      g.textContent = fmt.format(doel); el.classList.remove("tik"); void el.offsetWidth; el.classList.add("tik");
-      const plus = document.createElement("span"); plus.className = "plus-een"; plus.setAttribute("aria-hidden", "true"); plus.textContent = "+" + (doel - van);
-      el.append(plus); setTimeout(() => plus.remove(), 1800);
-    }, 700);
-  }), { threshold: .6 });
-  $$("[data-tel][data-van]").forEach(el => io.observe(el));
+  const els = $$("[data-teller]"); if (!els.length) return;
+  if (stil() || !("IntersectionObserver" in window) || opslag.sLees("tellers-gezien")) return;
+  const loop = (g, doel) => {
+    const begin = performance.now(), duur = 1100, voorlaatst = Math.max(0, doel - 1);
+    const stap = t => {
+      const f = Math.min(1, (t - begin) / duur), e = 1 - Math.pow(1 - f, 3);
+      g.textContent = fmt.format(Math.round(voorlaatst * e));
+      if (f < 1) return requestAnimationFrame(stap);
+      setTimeout(() => { g.textContent = fmt.format(doel); g.classList.remove("tik"); void g.offsetWidth; g.classList.add("tik"); }, 420);
+    };
+    requestAnimationFrame(stap);
+  };
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    io.disconnect(); opslag.sZet("tellers-gezien", "1");
+    els.forEach((g, k) => setTimeout(() => loop(g, Number(g.dataset.teller) || 0), k * 120));
+  }, { threshold: .5 });
+  els.forEach(g => { g.style.minWidth = g.textContent.length + "ch"; g.textContent = "0"; io.observe(g); });
 }
-// zwevende WhatsApp-knop, zoals op de huidige site. Hij beweegt niet uit zichzelf, komt pas na wat scrollen,
-// en gaat opzij bij formulieren, de voet en het toetsenbord. Het ballonnetje verschijnt één keer en blijft weg als u het sluit.
+// De zwevende knop "Doe mee en volg ons!", zoals op de huidige site. Een klik opent een klein paneel met Doe mee en Volg ons.
+// Hij komt pas na wat scrollen, gaat opzij bij formulieren, de voet en het toetsenbord, en opent nooit vanzelf.
+// Het label schuift één keer per bezoek uit, drie seconden na het laden, en gaat daarna weer in.
 function koppelZweef() {
-  const z = $("#zweef"); if (!z) return; const rij = z.querySelector(".ballon-rij");
-  const gezien = opslag.lees("zweef-gezien");
-  z.querySelector(".sluit").addEventListener("click", () => { rij.hidden = true; opslag.zet("zweef-gezien", "1"); z.querySelector(".rond").focus(); });
+  const z = $("#zweef"); if (!z) return;
+  const rij = z.querySelector(".ballon-rij"), knop = z.querySelector(".rond"), paneel = $("#zweef-paneel");
+  const open = () => { paneel.hidden = false; knop.setAttribute("aria-expanded", "true"); rij.hidden = true; z.classList.add("open"); (paneel.querySelector("a") || paneel).focus(); };
+  const dicht = (focus = true) => { if (paneel.hidden) return; paneel.hidden = true; knop.setAttribute("aria-expanded", "false"); z.classList.remove("open"); if (focus) knop.focus(); };
+  knop.addEventListener("click", () => paneel.hidden ? open() : dicht());
+  paneel.querySelector(".zp-dicht").addEventListener("click", () => dicht());
+  paneel.addEventListener("click", e => {
+    const nb = e.target.closest(".zp-nb");
+    if (nb) { e.preventDefault(); dicht(false); const v = $("#nb-email"); if (v) { v.scrollIntoView({ block: "center", behavior: stil() ? "auto" : "smooth" }); v.focus({ preventScroll: true }); } }
+    else if (e.target.closest("a")) dicht(false);
+  });
+  document.addEventListener("click", e => { if (!paneel.hidden && !z.contains(e.target)) dicht(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !paneel.hidden) dicht(); });
   const raakt = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
   let wacht = false;
   const kijk = () => {
     wacht = false;
-    const r = z.getBoundingClientRect();
+    if (!paneel.hidden) { z.classList.remove("opzij"); return; }
+    const r = knop.getBoundingClientRect();
     const typen = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-    const bijFormulier = $$(".formulier, .voet, #speel, .postcode, .deel-na").some(el => raakt(r, el.getBoundingClientRect()));
-    // nooit over iets dat focus heeft (toetsenbord), en op de telefoon weg zolang u naar beneden leest
+    const bijFormulier = $$(".formulier, .voet, #speel, .postcode, .deel-na, .nb-home").some(el => raakt(r, el.getBoundingClientRect()));
     const focusOnder = document.activeElement && document.activeElement !== document.body && !z.contains(document.activeElement) && raakt(r, document.activeElement.getBoundingClientRect());
     z.classList.toggle("opzij", typen || bijFormulier || focusOnder || (smal() && (scrollY < 500 || leest)));
   };
-  // op de telefoon: knop verdwijnt tijdens naar beneden scrollen en komt terug als u stilstaat of omhoog scrolt
   let leest = false, vorige = scrollY, stilTimer = 0;
   const scrol = () => {
     if (smal()) {
@@ -1963,13 +2081,34 @@ function koppelZweef() {
   z.volg = () => { if (!wacht) { wacht = true; requestAnimationFrame(kijk); } };
   addEventListener("scroll", scrol, { passive: true }); addEventListener("resize", z.volg); document.addEventListener("focusin", z.volg); document.addEventListener("focusout", z.volg);
   z.volg();
-  setTimeout(() => {
-    z.classList.remove("weg");
-    // ballon alleen op de voorpagina, en alleen als er naast de tekstkolom ruimte is (anders bedekt hij inhoud)
-    const kolom = $("main .wrap"), ruimte = kolom ? kolom.getBoundingClientRect().left : 0;
-    const voorpagina = location.pathname === BASE || location.pathname === BASE + "index.html";
-    if (!gezien && !smal() && voorpagina && ruimte >= 300) { rij.hidden = false; opslag.zet("zweef-gezien", "1"); setTimeout(() => { rij.hidden = true; }, 9000); }
-  }, 1500);
+  setTimeout(() => z.classList.remove("weg"), 1500);
+  // het label: één keer per bezoek, na drie seconden, vier seconden lang (niet bij minder beweging; dan staat alleen het rondje)
+  // staat de knop op dat moment opzij (bij de film of een formulier), dan komt het label zodra hij weer in beeld is
+  if (!opslag.sLees("zweef-label") && !stil()) {
+    const toon = () => {
+      if (opslag.sLees("zweef-label") || !paneel.hidden) return;
+      if (z.classList.contains("opzij") || z.classList.contains("weg")) return setTimeout(toon, 1000);
+      opslag.sZet("zweef-label", "1"); rij.hidden = false;
+      setTimeout(() => { rij.hidden = true; }, 4000);
+    };
+    setTimeout(toon, 3000);
+  }
+}
+// De knop "Word lid" maakt een kleine sprong: na 3 seconden, daarna om de 12 seconden, hooguit drie keer per pagina.
+// Hij stopt zodra iemand de knop aanwijst, er met het toetsenbord op komt of erop klikt. Niet bij "minder beweging".
+let lidSprong = 0;
+function springLid() {
+  clearTimeout(lidSprong);
+  const k = $(".balk-lid"); if (!k || stil()) return;
+  let keer = 0, klaar = false;
+  const stop = () => { klaar = true; clearTimeout(lidSprong); k.classList.remove("hop"); };
+  ["pointerenter", "focus", "click"].forEach(ev => k.addEventListener(ev, stop, { once: true }));
+  const spring = () => {
+    if (klaar || keer >= 3) return;
+    keer++; k.classList.remove("hop"); void k.offsetWidth; k.classList.add("hop");
+    lidSprong = setTimeout(spring, 12000);
+  };
+  lidSprong = setTimeout(spring, 3000);
 }
 // vertalen: de pagina opent via Google Vertalen in de gekozen taal (alleen als de bezoeker erop klikt)
 function koppelVoet() {
