@@ -3320,6 +3320,7 @@ maak-van-5-mei-weer-vrije-dag/index.html
 maak-van-bethelkerk-gemeentelijk-monument/index.html
 maak-van-de-pier-een-gemeentelijk-monument/index.html
 maak-van-den-haag-een-echt-diervriendelijke-stad/index.html
+maak-van-keizerstraat-historisch-evenementenhart-van-scheveningen/index.html
 maak-van-leyweg-geen-leydensweg-snel-gratis-straatparkeren-invoeren/index.html
 maak-van-naspelen-landing-prins-willem-op-scheveningen-een-jaarlijks-evenement/index.html
 maak-verkeersexamen-op-basisschool-nu-eindelijk-eens-verplicht/index.html
@@ -5253,6 +5254,7 @@ raadsvraag/1-december-2016-schriftelijke-vragen-haags-politieoptreden/index.html
 raadsvraag/1-december-2016-schriftelijke-vragen-wijkberaad-mariahoeve/index.html
 raadsvraag/1-december-2021-schriftelijke-vragen-parkeergarage-aan-de-apeldoornselaan/index.html
 raadsvraag/1-december-2022-schriftelijke-vragen-wk-rellen-in-de-schilderswijk/index.html
+raadsvraag/1-december-schriftelijke-vragen-na-tien-zomers-tijdelijk-leg-de-wekelijkse-zomerinzameling-van-restafval-in-leidschenveen-vast/index.html
 raadsvraag/1-februari-2016-schriftelijke-vragen-voorrangsbehandeling-bestuurders-bij-toewijzing-asielopvang/index.html
 raadsvraag/1-februari-2017-schriftelijke-vragen-aanwezigheid-wethouders-bij-anti-trump-demonstratie/index.html
 raadsvraag/1-februari-2017-schriftelijke-vragen-inzamelingsactie-stichting-mijn-wijk/index.html
@@ -6704,6 +6706,7 @@ raadsvraag/30-november-2021-schriftelijke-vragen-verkeerssituatie-kijkduin/index
 raadsvraag/30-november-schriftelijke-vragen-boen-die-tegels-bij-het-schelpenhof/index.html
 raadsvraag/30-november-schriftelijke-vragen-maak-van-de-landing-van-de-prins-een-jaarlijks-evenement-voor-scheveningen-dorp-en-de-keizerstraat/index.html
 raadsvraag/30-november-schriftelijke-vragen-verkeer-van-entree-zoetermeer-niet-afwentelen-op-leidschenveen/index.html
+raadsvraag/30-november-schriftelijke-vragen-voortvarende-uitbreiding-koninklijke-hcvv-in-benoordenhout/index.html
 raadsvraag/30-oktober-2019-schriftelijke-vragen-laat-scheveningse-ondernemers-niet-zakken/index.html
 raadsvraag/30-oktober-schriftelijke-vragen-extra-tramhalte-en-zebrapaden-in-wateringse-veld/index.html
 raadsvraag/30-oktober-schriftelijke-vragen-overlast-loosduinse-hoofdplein/index.html
@@ -12865,9 +12868,12 @@ s/n114711/index.html
 s/n114713/index.html
 s/n114715/index.html
 s/n114721/index.html
+s/n114729/index.html
 s/n114730/index.html
 s/n114733/index.html
+s/n114738/index.html
 s/n114740/index.html
+s/n114754/index.html
 s/p109318/index.html
 s/p109585/index.html
 s/p110026/index.html
@@ -14801,10 +14807,12 @@ s/r114601/index.html
 s/r114618/index.html
 s/r114675/index.html
 s/r114697/index.html
+s/r114726/index.html
 s/r114727/index.html
 s/r114728/index.html
 s/r114734/index.html
 s/r114739/index.html
+s/r114753/index.html
 s/s100257/index.html
 s/s100261/index.html
 s/s100400/index.html
@@ -15831,9 +15839,11 @@ zebrapad-vanuit-richard-wagnerstraat-naar-de-kinderboerderij-en-de-oracs/index.h
 zeg-nee-tegen-pesten-iedere-dag-opnieuw/index.html
 zero-tolerance-pakket-voor-overlastgevende-jongeren/index.html
 zes-maanden-wachten-op-inschrijving-arbeidsmigranten-buiten-beeld/index.html
+zet-bloeiende-voetbalclub-hvv-niet-op-slot/index.html
 zet-haagse-grond-in-voor-de-stad-maar-ga-zuinig-om-met-publiek-geld/index.html
 zet-in-op-meer-evenementen-en-verbeter-uitgaansmogelijkheden/index.html
 zet-in-op-upgraden-gebied-haagse-markt-en-betere-promotie/index.html
+zet-wekelijkse-zomerophaal-restafval-leidschenveen-gewoon-in-de-kalender/index.html
 zo-leuk-als-het-vroeger-was-is-het-nooit-geweest-maar-toch/index.html
 zoeken/index.html
 zoen-en-zoefstrook-bij-haagse-markt/index.html
