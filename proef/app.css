@@ -1262,3 +1262,4 @@ section:not(.band) .kaart .sd[aria-pressed="true"]{fill:var(--veld)}
 .ap-podcast .podcast-hoes{box-shadow:none}
 .doe-mee-blok .sectie-kop{border-top-color:rgba(255,255,255,.55)}
 .voet .nb-rij select{flex:0 1 170px}
+.ap-podcast .knoppen .meer{display:inline;line-height:1.5}.ap-podcast .knoppen .meer svg{display:inline;vertical-align:-2px;margin-left:4px}
