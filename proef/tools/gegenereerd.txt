@@ -189,6 +189,7 @@ bestuur/index.html
 bestuurlijke-chaos-bij-ado-den-haag/index.html
 betaalbare-romantiek-dreigt-te-verdwijnen/index.html
 betaald-parkeren-bij-sportclubs/index.html
+betaald-parkeren-definitief-van-de-baan-in-loosduinen-kijkduin-mariahoeve-en-marlot/index.html
 betaald-parkeren-duindorp/index.html
 betaald-parkeren-met-pek-en-veren-houtwijk-uitjagen/index.html
 betaald-parkeren-met-pek-en-veren-loosduinen-uit/index.html
@@ -3279,6 +3280,7 @@ landelijk-aangekondigde-harde-lijn-moet-nu-worden-toegepast/index.html
 landelijke-onderzoeken-welzijn-ouderen-baren-groep-de-mos-ouderen-partij-den-haag-zorgen/index.html
 lange-poten-al-wekenlang-opgebroken-hart-voor-den-haag-in-de-bres-voor-wanhopige-winkeliers/index.html
 langere-aanrijtijden-ambulances-door-a12-blokkade-hart-voor-den-haag-woedend-dit-is-spelen-met-mensenlevens/index.html
+langere-inburgering-mag-geen-uitstel-van-de-taal-worden/index.html
 laten-verkrotten-monumentaal-huis-louis-couperus-onacceptabel/index.html
 latere-trein-vanaf-den-haag-cs/index.html
 leefbaarheids-effecten-rapportage-voor-gereguleerde-groei-van-de-stad/index.html
@@ -6598,7 +6600,10 @@ raadsvraag/3-december-2016-schriftelijke-vragen-auto-van-aso-diplomaat-wegslepen
 raadsvraag/3-december-2018-schriftelijke-vragen-deelfietsen/index.html
 raadsvraag/3-december-2018-schriftelijke-vragen-zorgen-bewoners-over-chroom-6-vuurtoren/index.html
 raadsvraag/3-december-2019-schriftelijke-vragen-mobiele-politiebureaus/index.html
+raadsvraag/3-december-schriftelijke-vragen-draagvlak-betaald-parkeren-houtwijk/index.html
+raadsvraag/3-december-schriftelijke-vragen-langere-inburgering-voor-werkende-statushouders-wat-betekent-dit-voor-den-haag/index.html
 raadsvraag/3-december-schriftelijke-vragen-onderhoud-investeringen-en-topsportontwikkeling-haagse-voetbalclubs/index.html
+raadsvraag/3-december-schriftelijke-vragen-pak-winkelcentrum-leyweg-aan/index.html
 raadsvraag/3-februari-2016-schriftelijke-vragen-asielzoekers-in-polenhotel-nabij-wateringse-veld/index.html
 raadsvraag/3-februari-2016-schriftelijke-vragen-digitalisering-en-ouderen/index.html
 raadsvraag/3-februari-2020-schriftelijke-vragen-branden-goeverneurplein/index.html
@@ -12876,6 +12881,9 @@ s/n114738/index.html
 s/n114740/index.html
 s/n114746/index.html
 s/n114754/index.html
+s/n114765/index.html
+s/n114769/index.html
+s/n114773/index.html
 s/p109318/index.html
 s/p109585/index.html
 s/p110026/index.html
@@ -14815,6 +14823,9 @@ s/r114728/index.html
 s/r114734/index.html
 s/r114739/index.html
 s/r114753/index.html
+s/r114764/index.html
+s/r114768/index.html
+s/r114771/index.html
 s/s100257/index.html
 s/s100261/index.html
 s/s100400/index.html
@@ -15683,6 +15694,7 @@ veilig-spelen-in-de-zeesluisweg-op-scheveningen/index.html
 veilige-vreugdevuren-ja-maar-nooit-tornen-aan-een-traditie/index.html
 veiligere-westvlietweg/index.html
 veiligheid-door-zichtbaarheid/index.html
+veiligheid-en-leefbaarheid-winkelcentrum-leyweg/index.html
 veiligheid-speerpunt-bij-de-mos-partij-pleit-voor-stadsmariniers/index.html
 veiligheid-terug-in-het-woonwagenkamp-aan-de-viaductweg/index.html
 veranderingen-prinsjesdag-ideaal-moment-voor-invoeren-wisseling-van-de-wacht/index.html
