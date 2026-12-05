@@ -635,6 +635,7 @@ gemeente-komt-in-beweging-voor-koude-huizen-in-transvaal/index.html
 gemeente-laat-bewoners-leidschenveen-in-de-stank-zitten/index.html
 gemeente-laat-wijkeconomie-bij-regiodeal-verpieteren/index.html
 gemeente-mindervaliden-zijn-geen-restafval/index.html
+gemeente-moet-deuren-openen-voor-mboers-in-bol-en-bbl/index.html
 gemeente-moet-ondernemers-spui-compenseren-als-lek-waterleiding-is-ontstaan-door-gemeentelijk-falen/index.html
 gemeente-moet-oog-hebben-voor-de-lokale-economie/index.html
 gemeente-ontkent-afvalprobleem-segbroek-bewoners-spreken-van-vuilnisbelt/index.html
@@ -6761,6 +6762,8 @@ raadsvraag/4-augustus-2022-schriftelijke-vragen-wanhopige-winkeliers-lange-poten
 raadsvraag/4-augustus-schriftelijke-vragen-toekomst-kringloopwinkel-jan-luykenlaan-en-overconcentratie-van-maatschappelijke-voorzieningen-in-moerwijk/index.html
 raadsvraag/4-december-2017-schriftelijke-vragen-gebiedsverbod-voor-reltuig/index.html
 raadsvraag/4-december-2020-schriftelijke-vragen-duidelijkheid-over-jaarwisseling-na-noodkreet-politiebond/index.html
+raadsvraag/4-december-schriftelijke-vragen-den-haag-opent-de-deuren-voor-mboers-in-bol-en-bbl/index.html
+raadsvraag/4-december-schriftelijke-vragen-haags-afvalfonds/index.html
 raadsvraag/4-februari-schriftelijke-vragen-bewoners-visserijbuurt-al-jaren-in-ellende-door-hoge-eindafrekeningen/index.html
 raadsvraag/4-januari-2016-schriftelijke-vragen-vreugdevuur-zuiderpark/index.html
 raadsvraag/4-januari-2018-schriftelijke-vragen-armlastige-ouderen/index.html
@@ -7212,6 +7215,7 @@ reactie-op-vertrek-burgemeester-van-aartsen/index.html
 reactie-richard-de-mos-peiling-omroep-west/index.html
 rechtbank-stelt-beslissing-daal-en-bergselaan-uit-eerst-duidelijkheid-over-gang-van-zaken/index.html
 rechtszaak-rond-cafe-duurt-voort-hart-voor-den-haag-stelt-raadsvragen/index.html
+reclame-op-ondergrondse-afvalcontainers-opbrengsten-naar-nieuw-afvalbestrijdingsfonds/index.html
 rectificatie-bericht-oud-50plus-voorzitter-groep-de-mos-is-de-beste-keuze-voor-ouderen/index.html
 redding-van-bewonersactiviteiten-mariahoeve/index.html
 referendum-over-uitbreiding-betaald-parkeren-kan-komen-door-hart-voor-den-haag-gesteund-burgerinitiatief-heeft-de-benodigde-10-000-handtekeningen-binnen/index.html
@@ -12884,6 +12888,8 @@ s/n114754/index.html
 s/n114765/index.html
 s/n114769/index.html
 s/n114773/index.html
+s/n114778/index.html
+s/n114782/index.html
 s/p109318/index.html
 s/p109585/index.html
 s/p110026/index.html
@@ -14826,6 +14832,8 @@ s/r114753/index.html
 s/r114764/index.html
 s/r114768/index.html
 s/r114771/index.html
+s/r114775/index.html
+s/r114781/index.html
 s/s100257/index.html
 s/s100261/index.html
 s/s100400/index.html
