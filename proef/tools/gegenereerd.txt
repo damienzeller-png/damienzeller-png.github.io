@@ -487,6 +487,7 @@ economiewethouder-klein-onderschat-teloorgang-winkelstraten/index.html
 een-avond-in-laak/index.html
 een-keer-per-week-het-vuil-ophalen-blijft-inzet-groep-de-mos/index.html
 een-loterij-om-een-parkeerplek-te-verkrijgen-2/index.html
+een-loterij-om-een-parkeerplek-te-verkrijgen/index.html
 een-nieuw-hof-van-eden/index.html
 een-prijsvraag-voor-een-nieuwe-naam-voor-het-fietsviaduct-over-de-a4/index.html
 een-tunnelbuis-hubertustunnel-openhouden/index.html
@@ -1621,6 +1622,7 @@ hart-voor-den-haag-groep-de-mos-vraagt-naar-verdwenen-invalideparkeerplekken-bij
 hart-voor-den-haag-groep-de-mos-vraagt-naar-verdwenen-waterkranen-op-scheveningen/index.html
 hart-voor-den-haag-groep-de-mos-vraagt-om-handhavers-anders-in-te-zetten/index.html
 hart-voor-den-haag-groep-de-mos-vraagt-om-meer-woonvormen-a-la-ben-oude-nijhuis/index.html
+hart-voor-den-haag-groep-de-mos-vraagt-opnieuw-om-haagse-zorg-a-la-ben-oude-nijhuis/index.html
 hart-voor-den-haag-groep-de-mos-vraagt-veiligheidsmaatregelen-op-guntersteinweg/index.html
 hart-voor-den-haag-groep-de-mos-vraagt-wederom-om-meer-woonvormen-a-la-ben-oude-nijhuis/index.html
 hart-voor-den-haag-groep-de-mos-vreest-toekomst-kledingbank-2/index.html
@@ -2068,7 +2070,6 @@ hart-voor-den-haag-op-wereld-autisme-dag-haagse-tram-en-bus-ook-toegankelijk-voo
 hart-voor-den-haag-op-wijkschouw-in-mariahoeve/index.html
 hart-voor-den-haag-op-wijkwandeling-in-leyenburg/index.html
 hart-voor-den-haag-op-wijkwandeling-in-morgenstond-vergeet-deze-wijk-niet/index.html
-hart-voor-den-haag-open-alle-zwembaden-in-de-zomervakantie/index.html
 hart-voor-den-haag-open-de-eisenhowerlaan-nu-en-laat-verkeer-rijden-op-de-johan-de-wittlaan/index.html
 hart-voor-den-haag-opent-kersthuis-op-noordeinde-inzamelingsactie-voor-voedselbank/index.html
 hart-voor-den-haag-opent-klachtenmeldpunt-av070-taxibus/index.html
@@ -2983,7 +2984,6 @@ hart-voor-den-haag-wil-verwaarloosd-azivo-gebouw-aangepakt-hebben/index.html
 hart-voor-den-haag-wil-verwaarloosde-zebras-aan-het-soestdijkseplein-en-de-volendamlaan-aanpakken/index.html
 hart-voor-den-haag-wil-volledige-transparantie-over-wanbeleid-energieacademie/index.html
 hart-voor-den-haag-wil-voorrang-voor-haagse-inwoners/index.html
-hart-voor-den-haag-wil-voorrangsregeling-sociale-huurwoningen-in-rivierenbuurt/index.html
 hart-voor-den-haag-wil-vuurwerkfestival-terug-op-scheveningen/index.html
 hart-voor-den-haag-wil-wederom-hulp-voor-t-dikje/index.html
 hart-voor-den-haag-wil-wegdek-leyweg-opgeknapt-bij-erasmusveld/index.html
@@ -3047,6 +3047,7 @@ hart-voor-den-haag-zijn-explosie-gevaarlijke-gasleidingen-laak-aangepakt/index.h
 hart-voor-den-haag-zoekt-kandidaat-raadsleden/index.html
 hart-voor-den-haag-zorg-nu-eens-voor-de-huisarts/index.html
 hart-voor-den-haag-zorg-voor-realisatie-fietsenstalling-voor-bewoners-aan-de-narcislaan/index.html
+hart-voor-den-haag-zorg-voor-verpleeghuizen-en-wijkklinieken/index.html
 hart-voor-den-haag-zorgen-om-veiligheid-aardwarmtecentrale-leyweg/index.html
 hart-voor-den-haag-zorgen-over-houtwijk/index.html
 hart-voor-den-haag-zorgen-over-leefbaar-en-bereikbaarheid-morgenstond/index.html
@@ -3077,6 +3078,7 @@ historische-lantaarnpalen-scheveningen/index.html
 hoe-wordt-aangenomen-motie-strafdifferentiatie-nu-in-de-praktijk-uitgevoerd-bij-sluiting-club-live-scheveningen/index.html
 hoge-eenzaamheidscijfers-in-schilderswijk-oost/index.html
 holocaust-overlevende-bram-poons-lijstduwer-en-ambassadeur-voor-hart-voor-den-haag/index.html
+honden-in-de-stad-kan-dat-nog-2/index.html
 honden-in-de-stad-kan-dat-nog/index.html
 honderden-mensen-op-de-uithof-hart-voor-den-haag-diwalifeest-compleet-volgeboekt/index.html
 honderden-reacties-bij-groep-de-mos-meldpunt-parkeren/index.html
@@ -5733,7 +5735,6 @@ raadsvraag/16-augustus-schriftelijke-vragen-overconcentratie-van-drankverkooppun
 raadsvraag/16-december-2014-schriftelijke-vragen-whatsapp-buurtpreventie/index.html
 raadsvraag/16-december-2015-vervolgvragen-bewapening-marechaussee/index.html
 raadsvraag/16-december-2019-schriftelijke-vragen-geldautomaten/index.html
-raadsvraag/16-december-2019-schriftelijke-vragen-harde-aanpak-van-babbeltrucs-bij-ouderen/index.html
 raadsvraag/16-december-2019-schriftelijke-vragen-rook-en-koolmonoxidemelders/index.html
 raadsvraag/16-december-2022-schriftelijke-vragen-boeteregen-voor-hardwerkende-ondernemer/index.html
 raadsvraag/16-december-schriftelijke-vragen-pandbrigade-jaagt-goedwillende-verhuurders-op-met-ongevraagde-intimiderende-handhaving/index.html
@@ -10157,6 +10158,7 @@ s/n107238/index.html
 s/n107239/index.html
 s/n107241/index.html
 s/n107242/index.html
+s/n107244/index.html
 s/n107245/index.html
 s/n107247/index.html
 s/n107248/index.html
@@ -10384,6 +10386,7 @@ s/n107565/index.html
 s/n107566/index.html
 s/n107567/index.html
 s/n107569/index.html
+s/n107570/index.html
 s/n107571/index.html
 s/n107572/index.html
 s/n107573/index.html
@@ -10534,7 +10537,6 @@ s/n107756/index.html
 s/n107757/index.html
 s/n107759/index.html
 s/n107761/index.html
-s/n107762/index.html
 s/n107763/index.html
 s/n107764/index.html
 s/n107765/index.html
@@ -10755,7 +10757,6 @@ s/n108066/index.html
 s/n108068/index.html
 s/n108069/index.html
 s/n108071/index.html
-s/n108073/index.html
 s/n108075/index.html
 s/n108076/index.html
 s/n108078/index.html
@@ -12027,6 +12028,7 @@ s/n110088/index.html
 s/n110089/index.html
 s/n110091/index.html
 s/n110092/index.html
+s/n110093/index.html
 s/n110094/index.html
 s/n110097/index.html
 s/n110098/index.html
@@ -12099,6 +12101,7 @@ s/n110211/index.html
 s/n110213/index.html
 s/n110214/index.html
 s/n110216/index.html
+s/n110218/index.html
 s/n110219/index.html
 s/n110221/index.html
 s/n110222/index.html
@@ -13735,7 +13738,6 @@ s/r112128/index.html
 s/r112129/index.html
 s/r112130/index.html
 s/r112131/index.html
-s/r112132/index.html
 s/r112133/index.html
 s/r112134/index.html
 s/r112135/index.html
