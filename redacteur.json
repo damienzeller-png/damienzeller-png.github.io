@@ -65,7 +65,7 @@
     },
     {
       "step": "wp-cli",
-      "command": "wp user create redactie redactie@example.org --role=editor --user_pass=redactie --display_name=Redactie --locale=nl_NL"
+      "command": "wp user create redactie redactie@example.org --role=editor --user_pass=redactie --display_name=Redactie"
     },
     {
       "step": "login",
