@@ -4953,6 +4953,7 @@ nieuw-park-gewoon-toegankelijk-voor-minder-validen-en-honden/index.html
 nieuwe-afsluitingen-hoefkade-parallelweg-nekken-ondernemers/index.html
 nieuwe-haagse-onderscheiding-voor-jubilerende-ondernemer/index.html
 nieuwe-hoogbouw-op-scheveningen-knettergek/index.html
+nieuwe-jassen-voor-zoekteam-vermiste-honden-haaglanden/index.html
 nieuwe-locatie-kledingbank-mariahoeve/index.html
 nieuwe-locatie-voor-haags-bus-museum/index.html
 nieuwe-poging-cameratoezicht-bij-indisch-monument-mislukt/index.html
@@ -12898,6 +12899,7 @@ s/n114801/index.html
 s/n114806/index.html
 s/n114814/index.html
 s/n114818/index.html
+s/n114823/index.html
 s/p109318/index.html
 s/p109585/index.html
 s/p110026/index.html
