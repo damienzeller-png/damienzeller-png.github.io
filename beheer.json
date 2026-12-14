@@ -1,0 +1,67 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "nl_NL"
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "permalink_structure": "/%postname%/",
+        "blogname": "Hart voor Den Haag",
+        "blogdescription": "De grootste lokale partij van Den Haag",
+        "timezone_string": "Europe/Amsterdam"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/damienzeller-png/damienzeller-png.github.io/claude/wp-playground/hvdh-functies.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/damienzeller-png/damienzeller-png.github.io/claude/wp-playground/hvdh.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "unzip",
+      "zipFile": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/damienzeller-png/damienzeller-png.github.io/claude/wp-playground/hvdh-data.zip"
+      },
+      "extractToPath": "/wordpress/wp-content"
+    },
+    {
+      "step": "wp-cli",
+      "command": "wp post delete 1 2 3 --force"
+    },
+    {
+      "step": "wp-cli",
+      "command": "wp hvdh importeer /wordpress/wp-content/hvdh-data"
+    },
+    {
+      "step": "wp-cli",
+      "command": "wp rewrite flush"
+    }
+  ]
+}
