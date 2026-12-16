@@ -5128,6 +5128,7 @@ pak-horrorbanken-in-abris-aan-maak-ze-kidsproof/index.html
 pak-misbruik-van-gehandicaptenparkeerplaatsen-hard-aan/index.html
 pak-schrijnende-racistische-bejegening-op-haagse-scholen-aan/index.html
 pak-toegewezen-ambassade-parkeerplaatsen-af/index.html
+pak-verloederde-parkeergarage-van-der-neerstraat-aan/index.html
 pak-verpauperde-fietserstunnel-lekstraat-aan/index.html
 pak-wateroverlast-aan-bij-turfmarkt/index.html
 papiercontainers-worden-niet-geleegd/index.html
@@ -5666,6 +5667,7 @@ raadsvraag/15-augustus-schriftelijke-vragen-middenstand-laak-gedupeerd-door-werk
 raadsvraag/15-augustus-schriftelijke-vragen-nadeelcompensatie-gedupeerde-ondernemers-nog-steeds-een-bende/index.html
 raadsvraag/15-augustus-schriftelijke-vragen-opheldering-over-pand-voormalig-ministerie-sociale-zaken/index.html
 raadsvraag/15-december-2020-schriftelijke-vragen-bewoners-betrekken-in-de-bomenbuurt/index.html
+raadsvraag/15-december-schriftelijke-vragen-verloedering-in-en-rondom-parkeergarage-van-der-neerstraat/index.html
 raadsvraag/15-februari-2016-schriftelijke-vragen-afdoeningstermijnen-aanvragen-bijzondere-bijstand/index.html
 raadsvraag/15-februari-2017-schriftelijke-vragen-narcislaan/index.html
 raadsvraag/15-februari-2017-schriftelijke-vragen-ooievaarspasregeling-voor-primera-winkels/index.html
@@ -12900,6 +12902,8 @@ s/n114806/index.html
 s/n114814/index.html
 s/n114818/index.html
 s/n114823/index.html
+s/n114830/index.html
+s/n114844/index.html
 s/p109318/index.html
 s/p109585/index.html
 s/p110026/index.html
@@ -14846,6 +14850,7 @@ s/r114775/index.html
 s/r114781/index.html
 s/r114784/index.html
 s/r114816/index.html
+s/r114832/index.html
 s/s100257/index.html
 s/s100261/index.html
 s/s100400/index.html
@@ -15849,6 +15854,7 @@ wijkaanpak-nieuwe-stijl/index.html
 wijkje-koningstraat-heeft-aandacht-nodig/index.html
 wijkschouw-de-mos-in-spoorwijk-waar-blijft-tunnel-hildebrandplein/index.html
 wijkschouw-de-mos-omgeving-bouwlustlaan-gemeente-danst-op-hoofd-ondernemer/index.html
+wijkschouw-op-en-rond-het-loosduinse-hoofdplein/index.html
 wijkschouw-scheveningen/index.html
 wijkschouw-schilderswijk-levert-kleine-succesjes-op/index.html
 wijkschouw-vroondaal-veel-zorgen-over-verkeersveiligheid-en-ergernis-over-uitblijven-ov-verbinding/index.html
