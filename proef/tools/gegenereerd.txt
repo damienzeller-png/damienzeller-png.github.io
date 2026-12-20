@@ -213,7 +213,6 @@ bezopen-met-de-fiets-aan-de-hand-mag-je-niet-naar-het-strand/index.html
 bezorgd-om-veiligheid-htm-passagiers-en-personeel/index.html
 bezorgd-om-verhuur-openbare-school-aan-mega-moskee/index.html
 bezorgd-over-toenemend-gebruik-van-lachgas/index.html
-bezuiniging-op-vuilnisophaal-leidschenveen-onbespreekbaar/index.html
 bibliotheek-beresteinlaan/index.html
 bij-sloop-scheveningse-pier-wil-hart-voor-den-haag-nieuwe-pier-in-stijl-kurhaus/index.html
 bij-vier-op-vijf-scholen-is-verkeerssituatie-onveilig-groep-de-mos-geschokt-over-onderzoeksresultaten-veilig-verkeer-nederland/index.html
@@ -580,6 +579,8 @@ gebrekkige-vastgoedcommunicatie-binnen-de-gemeente/index.html
 gebroken-verkiezingsbelofte-hsp/index.html
 geef-a1-supermarkt-een-plek-in-de-ley/index.html
 geef-anarchistisch-tuig-een-gebiedsverbod-voor-de-schilderswijk/index.html
+geef-de-derde-tempel-in-laakhaven-tijd-om-af-te-bouwen/index.html
+geef-de-haagse-kerstmarkt-een-eigen-kerstbeker/index.html
 geef-de-keizerstraat-haar-glans-terug/index.html
 geef-de-oude-puch-weer-ruim-baan/index.html
 geef-het-statenkwartier-lijn-10-terug/index.html
@@ -1300,7 +1301,6 @@ hart-voor-den-haag-feliciteert-nieuw-bestuur-bewonersorganisatie-rustenburg-oost
 hart-voor-den-haag-feliciteert-nieuwe-burgemeester-jan-van-zanen/index.html
 hart-voor-den-haag-fiasco-woontorens-bellevue-snel-herstellen/index.html
 hart-voor-den-haag-fietsmaatjes-om-eenzaamheid-te-bestrijden-en-bewegen-te-stimuleren/index.html
-hart-voor-den-haag-fleurt-senioren-op/index.html
 hart-voor-den-haag-focus-op-het-verenigingsleven-en-regel-kunstgrasveld-voor-duindorp-sv/index.html
 hart-voor-den-haag-fopcoalitie-negeert-verkiezingsuitslag/index.html
 hart-voor-den-haag-formule-1-demo-stap-dichterbij/index.html
@@ -1309,7 +1309,6 @@ hart-voor-den-haag-fout-op-fout-gestapeld-bij-ontwikkeling-bovenbouw-kj-plein/in
 hart-voor-den-haag-fractievoorzitter-richard-de-mos-over-aanpak-vuurwerkhooligans/index.html
 hart-voor-den-haag-fulltime-raadsleden-voor-maximale-controle/index.html
 hart-voor-den-haag-gaat-bewoners-zuidwest-bevragen-over-leefbaarheid-in-de-wijk/index.html
-hart-voor-den-haag-garandeer-nu-kinderopvang-vitale-beroepen/index.html
 hart-voor-den-haag-geef-bewoners-bezuidenhout-meer-inspraak-bij-bouwprojecten/index.html
 hart-voor-den-haag-geef-bewoners-den-haag-zuidwest-een-stem/index.html
 hart-voor-den-haag-geef-de-broodexpres-een-warm-onderkomen/index.html
@@ -2070,6 +2069,7 @@ hart-voor-den-haag-op-wereld-autisme-dag-haagse-tram-en-bus-ook-toegankelijk-voo
 hart-voor-den-haag-op-wijkschouw-in-mariahoeve/index.html
 hart-voor-den-haag-op-wijkwandeling-in-leyenburg/index.html
 hart-voor-den-haag-op-wijkwandeling-in-morgenstond-vergeet-deze-wijk-niet/index.html
+hart-voor-den-haag-open-alle-zwembaden-in-de-zomervakantie/index.html
 hart-voor-den-haag-open-de-eisenhowerlaan-nu-en-laat-verkeer-rijden-op-de-johan-de-wittlaan/index.html
 hart-voor-den-haag-opent-kersthuis-op-noordeinde-inzamelingsactie-voor-voedselbank/index.html
 hart-voor-den-haag-opent-klachtenmeldpunt-av070-taxibus/index.html
@@ -2513,6 +2513,7 @@ hart-voor-den-haag-vindt-dat-xr-klimaathooligans-ein-de-lijk-strafrechtelijk-moe
 hart-voor-den-haag-vindt-dwang-en-drang-opvang-asielzoekers-keizerstraat-geen-optie/index.html
 hart-voor-den-haag-vindt-huidige-coronalockdown-niet-langer-verantwoord-de-boel-moet-open/index.html
 hart-voor-den-haag-vindt-niets-doen-aan-inperken-toestroom-kansarmen-zuidwest-onbegrijpelijk-2/index.html
+hart-voor-den-haag-vindt-niets-doen-aan-inperken-toestroom-kansarmen-zuidwest-onbegrijpelijk/index.html
 hart-voor-den-haag-vindt-opvang-250-asielzoekers-in-zwaar-overbelast-laak-totaal-onverantwoord/index.html
 hart-voor-den-haag-visieloos-stadsbestuur-past-op-winkel-in-nood/index.html
 hart-voor-den-haag-voedselpunt-molenwijk-dreigt-te-verdwijnen/index.html
@@ -2984,9 +2985,11 @@ hart-voor-den-haag-wil-verwaarloosd-azivo-gebouw-aangepakt-hebben/index.html
 hart-voor-den-haag-wil-verwaarloosde-zebras-aan-het-soestdijkseplein-en-de-volendamlaan-aanpakken/index.html
 hart-voor-den-haag-wil-volledige-transparantie-over-wanbeleid-energieacademie/index.html
 hart-voor-den-haag-wil-voorrang-voor-haagse-inwoners/index.html
+hart-voor-den-haag-wil-voorrangsregeling-sociale-huurwoningen-in-rivierenbuurt/index.html
 hart-voor-den-haag-wil-vuurwerkfestival-terug-op-scheveningen/index.html
 hart-voor-den-haag-wil-wederom-hulp-voor-t-dikje/index.html
 hart-voor-den-haag-wil-wegdek-leyweg-opgeknapt-bij-erasmusveld/index.html
+hart-voor-den-haag-wil-wijkbureau-politie-in-wateringse-veld-2/index.html
 hart-voor-den-haag-wil-wijkbureau-politie-in-wateringse-veld/index.html
 hart-voor-den-haag-wil-wingsgebouw-in-loosduinen-behouden-voor-senioren/index.html
 hart-voor-den-haag-wil-wisseling-van-de-wacht-nu-noordeinde-vaker-opengaat-voor-publiek/index.html
@@ -4977,6 +4980,7 @@ oliebollenkraam-spuiplein-voortaan-eerder-open/index.html
 om-seponeert-aangifte-tegen-haagse-topambtenaar/index.html
 om-staakt-onderzoek-naar-lekken-strafdossier-de-mos/index.html
 omwonenden-en-ondernemers-willem-royaardsplein-worden-geschoffeerd-door-gemeente/index.html
+onacceptabel-dat-minister-opnieuw-haagse-draagkracht-negeert-bij-asielopvang/index.html
 onacceptabel-dat-roltrappen-tramtunnel-spui-steeds-kapot-zijn/index.html
 onafhankelijk-onderzoek-veiligheidsmaatregelen-zwembad-zuiderpark/index.html
 onafhankelijke-ombudsman-voor-ondernemers/index.html
@@ -5738,8 +5742,11 @@ raadsvraag/16-augustus-schriftelijke-vragen-overconcentratie-van-drankverkooppun
 raadsvraag/16-december-2014-schriftelijke-vragen-whatsapp-buurtpreventie/index.html
 raadsvraag/16-december-2015-vervolgvragen-bewapening-marechaussee/index.html
 raadsvraag/16-december-2019-schriftelijke-vragen-geldautomaten/index.html
+raadsvraag/16-december-2019-schriftelijke-vragen-harde-aanpak-van-babbeltrucs-bij-ouderen/index.html
 raadsvraag/16-december-2019-schriftelijke-vragen-rook-en-koolmonoxidemelders/index.html
 raadsvraag/16-december-2022-schriftelijke-vragen-boeteregen-voor-hardwerkende-ondernemer/index.html
+raadsvraag/16-december-schriftelijke-vragen-het-nationaal-veteranenmonument/index.html
+raadsvraag/16-december-schriftelijke-vragen-meer-tijd-voor-de-afbouw-van-de-derde-tempel-in-laakhaven/index.html
 raadsvraag/16-december-schriftelijke-vragen-pandbrigade-jaagt-goedwillende-verhuurders-op-met-ongevraagde-intimiderende-handhaving/index.html
 raadsvraag/16-december-schriftelijke-vragen-ronselen-van-haagse-jongeren-voor-geweld-en-wapenbezit/index.html
 raadsvraag/16-december-schriftelijke-vragen-weer-misgelopen-participatie-bewonersavond-nieuw-waldeck-blijkt-zinloos/index.html
@@ -5803,6 +5810,8 @@ raadsvraag/17-december-2016-schriftelijke-vragen-tijdelijk-cameratoezicht-finnen
 raadsvraag/17-december-2019-schriftelijke-vragen-kind-zonder-ontbijt-ook-integratieprobleem-en-moet-worden-aangepakt/index.html
 raadsvraag/17-december-2019-schriftelijke-vragen-zijn-explosie-gevaarlijke-gasleidingen-laak-aangepakt/index.html
 raadsvraag/17-december-2020-afspraken-met-bewoners-henricuskade-nakomen/index.html
+raadsvraag/17-december-schriftelijke-vragen-verkeersveiligheid-in-zuidwest-gevaarlijke-kruispunten-zebrapaden-en-smalle-straten-met-een-buslijn/index.html
+raadsvraag/17-december-schriftelijke-vragen-weg-met-de-wegwerpbeker/index.html
 raadsvraag/17-februari-2015-schriftelijke-vragen-over-onderzoek-unie-kbo-digitale-vaardigheden-senioren/index.html
 raadsvraag/17-februari-2017-schriftelijke-vragen-losloopgebied-machiel-vrijenhoeklaan/index.html
 raadsvraag/17-februari-2020-schriftelijke-vragen-bushaltes-terug-op-duindorp/index.html
@@ -7201,6 +7210,7 @@ rare-situatie-kruising-mauritskade-alexanderstraat-aanpakken/index.html
 rattenalarm-in-den-haag/index.html
 raymond-van-barneveld-ambassadeur-kandidatenlijst-groep-de-mos/index.html
 reactie-de-mos-op-nieuws-dat-premier-mark-rutte-vindt-dat-hart-voor-den-haag-in-het-haagse-stadsbestuur-had-moeten-zitten-2/index.html
+reactie-de-mos-op-nieuws-dat-premier-mark-rutte-vindt-dat-hart-voor-den-haag-in-het-haagse-stadsbestuur-had-moeten-zitten/index.html
 reactie-groep-de-mos-op-banenplan-gemeente/index.html
 reactie-groep-de-mos-op-begroting-visieloze-geldsmijterij/index.html
 reactie-groep-de-mos-op-berichtgeving-over-haar-lijstduwer-ado-speler-tom-beugelsdijk/index.html
@@ -8967,7 +8977,6 @@ s/n105551/index.html
 s/n105552/index.html
 s/n105554/index.html
 s/n105556/index.html
-s/n105557/index.html
 s/n105558/index.html
 s/n105576/index.html
 s/n105578/index.html
@@ -9715,7 +9724,6 @@ s/n106513/index.html
 s/n106515/index.html
 s/n106516/index.html
 s/n106518/index.html
-s/n106519/index.html
 s/n106521/index.html
 s/n106523/index.html
 s/n106525/index.html
@@ -10540,6 +10548,7 @@ s/n107756/index.html
 s/n107757/index.html
 s/n107759/index.html
 s/n107761/index.html
+s/n107762/index.html
 s/n107763/index.html
 s/n107764/index.html
 s/n107765/index.html
@@ -10640,7 +10649,6 @@ s/n107892/index.html
 s/n107893/index.html
 s/n107894/index.html
 s/n107896/index.html
-s/n107898/index.html
 s/n107900/index.html
 s/n107902/index.html
 s/n107904/index.html
@@ -10697,7 +10705,6 @@ s/n107974/index.html
 s/n107976/index.html
 s/n107977/index.html
 s/n107978/index.html
-s/n107979/index.html
 s/n107981/index.html
 s/n107983/index.html
 s/n107984/index.html
@@ -10760,6 +10767,7 @@ s/n108066/index.html
 s/n108068/index.html
 s/n108069/index.html
 s/n108071/index.html
+s/n108073/index.html
 s/n108075/index.html
 s/n108076/index.html
 s/n108078/index.html
@@ -11531,6 +11539,7 @@ s/n109268/index.html
 s/n109269/index.html
 s/n109270/index.html
 s/n109271/index.html
+s/n109272/index.html
 s/n109273/index.html
 s/n109274/index.html
 s/n109275/index.html
@@ -11787,6 +11796,7 @@ s/n109694/index.html
 s/n109697/index.html
 s/n109699/index.html
 s/n109701/index.html
+s/n109702/index.html
 s/n109703/index.html
 s/n109705/index.html
 s/n109707/index.html
@@ -11991,6 +12001,7 @@ s/n110018/index.html
 s/n110019/index.html
 s/n110021/index.html
 s/n110023/index.html
+s/n110025/index.html
 s/n110027/index.html
 s/n110029/index.html
 s/n110030/index.html
@@ -12904,6 +12915,10 @@ s/n114818/index.html
 s/n114823/index.html
 s/n114830/index.html
 s/n114844/index.html
+s/n114850/index.html
+s/n114854/index.html
+s/n114861/index.html
+s/n114864/index.html
 s/p109318/index.html
 s/p109585/index.html
 s/p110026/index.html
@@ -13744,6 +13759,7 @@ s/r112128/index.html
 s/r112129/index.html
 s/r112130/index.html
 s/r112131/index.html
+s/r112132/index.html
 s/r112133/index.html
 s/r112134/index.html
 s/r112135/index.html
@@ -14851,6 +14867,10 @@ s/r114781/index.html
 s/r114784/index.html
 s/r114816/index.html
 s/r114832/index.html
+s/r114846/index.html
+s/r114849/index.html
+s/r114859/index.html
+s/r114860/index.html
 s/s100257/index.html
 s/s100261/index.html
 s/s100400/index.html
@@ -15182,7 +15202,6 @@ scheuren-in-woningen-drijven-bewoners-tot-wanhoop/index.html
 scheveningen-krijgt-toch-nog-een-stem-in-haags-stadhuis/index.html
 scheveningen-wordt-the-hague-beach-beter-van-niet/index.html
 scheveningers-kunnen-tot-en-met-vrijdag-betaald-parkeren-terugdraaien/index.html
-scheveningse-meldingen/index.html
 scholen-met-lerarentekort-lijden-onder-betaald-parkeren/index.html
 school-werkloze-om-tot-leraar/index.html
 schouw-in-het-zuiderpark/index.html
@@ -15719,6 +15738,7 @@ varende-camping-binckhorst-wordt-onderzocht/index.html
 veel-kleine-en-grote-wensen-bij-hart-voor-den-haag-bezoek-keizerstraat-scheveningen/index.html
 veilig-spelen-in-de-zeesluisweg-op-scheveningen/index.html
 veilige-vreugdevuren-ja-maar-nooit-tornen-aan-een-traditie/index.html
+veiliger-verkeer-in-zuidwest/index.html
 veiligere-westvlietweg/index.html
 veiligheid-door-zichtbaarheid/index.html
 veiligheid-en-leefbaarheid-winkelcentrum-leyweg/index.html
