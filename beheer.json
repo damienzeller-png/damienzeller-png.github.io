@@ -61,6 +61,10 @@
     },
     {
       "step": "wp-cli",
+      "command": "wp hvdh proefpeiling"
+    },
+    {
+      "step": "wp-cli",
       "command": "wp rewrite flush"
     }
   ]
