@@ -43,6 +43,10 @@
       "code": "<?php $pad = require \"/wordpress/wp-content/database/db-path.php\"; copy( \"/tmp/hvdh-db/.ht.sqlite\", $pad );"
     },
     {
+      "step": "runPHP",
+      "code": "<?php require \"/wordpress/wp-load.php\"; require_once ABSPATH . \"wp-admin/includes/upgrade.php\"; wp_upgrade();"
+    },
+    {
       "step": "setSiteLanguage",
       "language": "nl_NL"
     },
