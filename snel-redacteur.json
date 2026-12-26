@@ -36,7 +36,11 @@
         "resource": "url",
         "url": "https://raw.githubusercontent.com/damienzeller-png/damienzeller-png.github.io/claude/wp-playground/hvdh-db.zip"
       },
-      "extractToPath": "/wordpress/wp-content/database"
+      "extractToPath": "/tmp/hvdh-db"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php $pad = require \"/wordpress/wp-content/database/db-path.php\"; copy( \"/tmp/hvdh-db/.ht.sqlite\", $pad );"
     },
     {
       "step": "setSiteLanguage",
