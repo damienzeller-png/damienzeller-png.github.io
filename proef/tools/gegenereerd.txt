@@ -214,6 +214,7 @@ bezopen-met-de-fiets-aan-de-hand-mag-je-niet-naar-het-strand/index.html
 bezorgd-om-veiligheid-htm-passagiers-en-personeel/index.html
 bezorgd-om-verhuur-openbare-school-aan-mega-moskee/index.html
 bezorgd-over-toenemend-gebruik-van-lachgas/index.html
+bezuiniging-op-vuilnisophaal-leidschenveen-onbespreekbaar/index.html
 bibliotheek-beresteinlaan/index.html
 bij-sloop-scheveningse-pier-wil-hart-voor-den-haag-nieuwe-pier-in-stijl-kurhaus/index.html
 bij-vier-op-vijf-scholen-is-verkeerssituatie-onveilig-groep-de-mos-geschokt-over-onderzoeksresultaten-veilig-verkeer-nederland/index.html
@@ -1303,6 +1304,7 @@ hart-voor-den-haag-feliciteert-nieuw-bestuur-bewonersorganisatie-rustenburg-oost
 hart-voor-den-haag-feliciteert-nieuwe-burgemeester-jan-van-zanen/index.html
 hart-voor-den-haag-fiasco-woontorens-bellevue-snel-herstellen/index.html
 hart-voor-den-haag-fietsmaatjes-om-eenzaamheid-te-bestrijden-en-bewegen-te-stimuleren/index.html
+hart-voor-den-haag-fleurt-senioren-op/index.html
 hart-voor-den-haag-focus-op-het-verenigingsleven-en-regel-kunstgrasveld-voor-duindorp-sv/index.html
 hart-voor-den-haag-fopcoalitie-negeert-verkiezingsuitslag/index.html
 hart-voor-den-haag-formule-1-demo-stap-dichterbij/index.html
@@ -1311,6 +1313,7 @@ hart-voor-den-haag-fout-op-fout-gestapeld-bij-ontwikkeling-bovenbouw-kj-plein/in
 hart-voor-den-haag-fractievoorzitter-richard-de-mos-over-aanpak-vuurwerkhooligans/index.html
 hart-voor-den-haag-fulltime-raadsleden-voor-maximale-controle/index.html
 hart-voor-den-haag-gaat-bewoners-zuidwest-bevragen-over-leefbaarheid-in-de-wijk/index.html
+hart-voor-den-haag-garandeer-nu-kinderopvang-vitale-beroepen/index.html
 hart-voor-den-haag-geef-bewoners-bezuidenhout-meer-inspraak-bij-bouwprojecten/index.html
 hart-voor-den-haag-geef-bewoners-den-haag-zuidwest-een-stem/index.html
 hart-voor-den-haag-geef-de-broodexpres-een-warm-onderkomen/index.html
@@ -1527,7 +1530,6 @@ hart-voor-den-haag-groep-de-mos-madeliefveld-opgenomen-in-verkiezingsprogramma/i
 hart-voor-den-haag-groep-de-mos-meer-sporthallen-nodig-in-den-haag/index.html
 hart-voor-den-haag-groep-de-mos-meer-valpreventie-trainingen-voor-kwetsbare-ouderen/index.html
 hart-voor-den-haag-groep-de-mos-meer-veiligheid-in-spoorwijk/index.html
-hart-voor-den-haag-groep-de-mos-misstanden-huurwoningen-in-de-loggerstraat-moeten-aangepakt-worden/index.html
 hart-voor-den-haag-groep-de-mos-motie-om-bellevue-fiasco-te-herstellen-haalt-geen-meerderheid/index.html
 hart-voor-den-haag-groep-de-mos-na-schokkende-cijfers-stadsbreed-onderzoek-naar-armoede/index.html
 hart-voor-den-haag-groep-de-mos-niet-blij-met-anti-vuurwerklobby-burgemeester-krikke/index.html
@@ -5112,7 +5114,6 @@ oud-horecatycoon-en-platenbaas-coen-bom-campagneleider-hart-voor-den-haag-groep-
 oud-nederlands-elftalspeler-daryl-janmaat-lijstduwer-bij-hart-voor-den-haag/index.html
 oud-trainer-svv-scheveningen-cock-jol-kiest-voor-hart-voor-den-haag-en-wordt-lijstduwer/index.html
 oud-vice-voorzitter-harry-zuidersma-overleden/index.html
-oud-voorzitter-wil-weer-knokken-voor-loosduinen/index.html
 oud-vvd-raadslid-en-columnist-jan-pronk-sluit-zich-aan-bij-hart-voor-den-haag/index.html
 oude-pand-staal-bankiers-als-culturele-verrijking-museumkwartier/index.html
 ouderen-partij-den-haag-problemen-internet-obstakel-voor-ouderen/index.html
@@ -7091,7 +7092,6 @@ raadsvraag/8-maart-2017-aanvullende-schriftelijke-vragen-pin-en-brievenbusvoorzi
 raadsvraag/8-maart-2017-schriftelijke-vragen-bomenkap-florence-nightingale-park/index.html
 raadsvraag/8-maart-2017-schriftelijke-vragen-kidsproof-banken-in-abris-haags-ov/index.html
 raadsvraag/8-maart-2017-schriftelijke-vragen-waarschuwingsborden-haven-scheveningen/index.html
-raadsvraag/8-maart-2017-schriftelijke-vragen-zebrapaden-loosduinen/index.html
 raadsvraag/8-maart-2018-schriftelijke-vragen-statushouders-wateringse-veld/index.html
 raadsvraag/8-maart-2018-schriftelijke-vragen-winkelgebied-dierenselaan/index.html
 raadsvraag/8-maart-2019-schriftelijke-vragen-kwijtschelding-ozb-gesloopte-huizen-jan-van-der-heijdenstraat/index.html
@@ -8981,6 +8981,7 @@ s/n105551/index.html
 s/n105552/index.html
 s/n105554/index.html
 s/n105556/index.html
+s/n105557/index.html
 s/n105558/index.html
 s/n105576/index.html
 s/n105578/index.html
@@ -9394,7 +9395,6 @@ s/n106077/index.html
 s/n106078/index.html
 s/n106079/index.html
 s/n106080/index.html
-s/n106081/index.html
 s/n106083/index.html
 s/n106084/index.html
 s/n106085/index.html
@@ -9728,6 +9728,7 @@ s/n106513/index.html
 s/n106515/index.html
 s/n106516/index.html
 s/n106518/index.html
+s/n106519/index.html
 s/n106521/index.html
 s/n106523/index.html
 s/n106525/index.html
@@ -10345,7 +10346,6 @@ s/n107489/index.html
 s/n107490/index.html
 s/n107492/index.html
 s/n107494/index.html
-s/n107495/index.html
 s/n107497/index.html
 s/n107498/index.html
 s/n107499/index.html
@@ -10653,6 +10653,7 @@ s/n107892/index.html
 s/n107893/index.html
 s/n107894/index.html
 s/n107896/index.html
+s/n107898/index.html
 s/n107900/index.html
 s/n107902/index.html
 s/n107904/index.html
@@ -10709,6 +10710,7 @@ s/n107974/index.html
 s/n107976/index.html
 s/n107977/index.html
 s/n107978/index.html
+s/n107979/index.html
 s/n107981/index.html
 s/n107983/index.html
 s/n107984/index.html
@@ -13274,7 +13276,6 @@ s/r111633/index.html
 s/r111634/index.html
 s/r111635/index.html
 s/r111636/index.html
-s/r111637/index.html
 s/r111638/index.html
 s/r111639/index.html
 s/r111640/index.html
@@ -15212,6 +15213,7 @@ scheuren-in-woningen-drijven-bewoners-tot-wanhoop/index.html
 scheveningen-krijgt-toch-nog-een-stem-in-haags-stadhuis/index.html
 scheveningen-wordt-the-hague-beach-beter-van-niet/index.html
 scheveningers-kunnen-tot-en-met-vrijdag-betaald-parkeren-terugdraaien/index.html
+scheveningse-meldingen/index.html
 scholen-met-lerarentekort-lijden-onder-betaald-parkeren/index.html
 school-werkloze-om-tot-leraar/index.html
 schouw-in-het-zuiderpark/index.html
